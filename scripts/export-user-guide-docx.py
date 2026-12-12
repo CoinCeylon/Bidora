@@ -218,6 +218,8 @@ def write_block(container, element, width=WIDTH):
             maximum_height = 4.10
         elif width < 4 and section_number == 9:
             maximum_height = 2.70
+        elif section_number == 13:
+            maximum_height = 3.90
         if has_class(element, "banner"):
             maximum_height = .46
         picture = container.add_paragraph(style="Guide figure")

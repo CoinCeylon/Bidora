@@ -1,0 +1,29 @@
+{
+  "name": "bidora-midnight-preprod",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prebuild": "node prepare-artifacts.mjs",
+    "build": "vite build",
+    "start": "vite preview --host 127.0.0.1 --port 5176 --strictPort"
+  },
+  "dependencies": {
+    "@midnightntwrk/dapp-connector-api": "4.1.0",
+    "@midnightntwrk/midnight-js-contracts": "6.0.0",
+    "@midnightntwrk/midnight-js-dapp-connector-proof-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-fetch-zk-config-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-indexer-public-data-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-level-private-state-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-protocol": "6.0.0",
+    "@midnightntwrk/midnight-js-types": "6.0.0",
+    "@midnightntwrk/midnight-js-utils": "6.0.0",
+    "assert": "2.1.0",
+    "buffer": "6.0.3",
+    "events": "3.3.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.2",
+    "vite-plugin-wasm": "3.6.0"
+  }
+}

@@ -75,13 +75,20 @@ For local verification leave MIDNIGHT_CONTRACT_ADDRESS empty. Demo mode uses a l
 
 ### Deploy to Midnight Preprod
 
-The published Bidora demo uses real Midnight proofs verified on a local ledger. The public deployment and its verification call are still pending. Use a dedicated testnet wallet and fictional supplier inputs.
+The Supplier portal uses the local Midnight verifier. The deployment page prepares a public testnet contract and a fictional eligibility call. Bidora's public deployment and verification transaction are pending.
 
-1. In Lace, select **Midnight Preprod** and copy the Midnight account's unshielded receive address. Request tNIGHT and register it for DUST generation. Wait for spendable DUST before deploying. Cardano Preprod tADA is used for the separate Cardano transactions in Bidora. [Midnight wallet funding](https://docs.midnight.network/guides/acquire-tokens).
-2. Use the version-matched **deploy and call** example to set up the Midnight Preprod providers. Create a Blockfrost project for **Midnight Preprod** if using its indexer. Keep that key in the deployment environment, separate from Bidora's optional Cardano Blockfrost key. Pair Compact 0.37.0 and proof server 9.0.2 with Midnight.js 6.0.0 as shown in the [Midnight compatibility matrix](https://docs.midnight.network/relnotes/support-matrix) and the [browser deployment guide](https://docs.midnight.network/guides/browser-dapp).
-3. In that deployment project, use Bidora's compiled `contracts/bidora.compact` and provide the three witness callbacks shown in `scripts/prove.mjs`. Deploy with the SDK's `deployContract`, approve the testnet fee in the deployment wallet, and save the contract address and deployment transaction ID. Bidora's existing runner requires a deployed contract and provider configuration. Update and test that runner against the deployment SDK before switching the supplier portal to public mode.
-4. Call `verifySupplierEligibility` on the deployed contract with fictional inputs and the RFQ commitment. Wait for finalization and confirm that the public supplier counter increases and the commitment is visible. Keep the explorer links for both the deployment and the verification call. [Deploying and operating a contract](https://docs.midnight.network/guides/deploy-and-operate#promoting-a-deployment-to-preprod).
-5. After the public call works, configure the deployed-contract runner's local `midnight-providers.mjs` and set `MIDNIGHT_CONTRACT_ADDRESS` in the server environment. Restart Bidora and repeat the supplier flow. Until then, leave the address empty to use the verified local demo.
+After running the Midnight proof setup above, run these commands from the repository root.
+
+```sh
+npm --prefix tools/midnight-preprod ci
+npm --prefix tools/midnight-preprod run build
+npm --prefix tools/midnight-preprod start
+```
+
+1. Open the [local deployment page](http://127.0.0.1:5176/) in your Lace browser. Select **Midnight Preprod** in Lace, request tNIGHT for its unshielded address, and register it to generate DUST. If Lace needs a proving endpoint, point it at `http://localhost:6300`. [Midnight wallet funding](https://docs.midnight.network/guides/acquire-tokens).
+2. Click **Connect Midnight Lace**. Enter a Blockfrost project ID for **Midnight Preprod** and create a separate password for this browser’s private state store. The page keeps the project ID in the form for this session. [Midnight browser deployment](https://docs.midnight.network/guides/browser-dapp).
+3. When Lace has spendable DUST, click **Deploy with Lace** and review the request in Lace. Keep the page open until it displays the confirmed contract address and transaction ID. Use the same browser profile and private state password to reopen the contract later.
+4. Click **Read public state** to record the starting supplier count. Click **Run sample verification** and approve the testnet transaction in Lace. After confirmation, read the public state again. The count should increase by one and the latest commitment should change.
 
 ## QA
 

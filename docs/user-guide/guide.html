@@ -226,6 +226,11 @@
         max-width: 100%;
         max-height: 2.35in;
       }
+      #midnight-deploy figure img {
+        width: auto;
+        max-width: 100%;
+        max-height: 3.65in;
+      }
       @page {
         size: letter;
         margin: 0;
@@ -280,11 +285,12 @@
             <li><a href="#audit">Verify a file and test tampering</a></li>
             <li><a href="#evidence">Check the Preprod transaction</a></li>
             <li><a href="#help">Troubleshoot and set up locally</a></li>
+            <li><a href="#midnight-deploy">Deploy to Midnight Preprod</a></li>
           </ol>
         </div>
       </div>
       <p class="meta">UniHack 2026 prototype. Updated 12 December 2026</p>
-      <footer><span>Bidora User Guide</span><span>1 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>1 / 13</span></footer>
     </section>
     <section class="sheet" id="start">
       <p class="kicker">Getting started</p>
@@ -373,7 +379,7 @@
         with access to the app can use the available roles. Use test
         credentials, PDFs and funds.
       </p>
-      <footer><span>Bidora User Guide</span><span>2 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>2 / 13</span></footer>
     </section>
     <section class="sheet" id="wallet">
       <p class="kicker">Wallet setup</p>
@@ -435,7 +441,7 @@
         Reconnect if you switch accounts or open a new browser tab.
       </p>
       <p><a href="https://www.lace.io/faq">Lace wallet help</a></p>
-      <footer><span>Bidora User Guide</span><span>3 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>3 / 13</span></footer>
     </section>
     <section class="sheet" id="rfq">
       <p class="kicker">Buyer workflow</p>
@@ -497,7 +503,7 @@
           >View the recorded RFQ creation transaction</a
         >
       </p>
-      <footer><span>Bidora User Guide</span><span>4 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>4 / 13</span></footer>
     </section>
     <section class="sheet" id="proof">
       <p class="kicker">Supplier workflow</p>
@@ -561,7 +567,7 @@
         generation. The proof step needs no wallet signature. Use the receipt
         within 15 minutes to submit a bid.
       </aside>
-      <footer><span>Bidora User Guide</span><span>5 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>5 / 13</span></footer>
     </section>
     <section class="sheet" id="submit">
       <p class="kicker">Supplier workflow</p>
@@ -629,7 +635,7 @@
         transaction ID already appeared, check its Preprod status and the Buyer
         page before retrying.
       </aside>
-      <footer><span>Bidora User Guide</span><span>6 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>6 / 13</span></footer>
     </section>
     <section class="sheet" id="compare">
       <p class="kicker">Buyer workflow</p>
@@ -678,7 +684,7 @@
           available.
         </figcaption>
       </figure>
-      <footer><span>Bidora User Guide</span><span>7 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>7 / 13</span></footer>
     </section>
     <section class="sheet" id="award">
       <p class="kicker">Buyer workflow</p>
@@ -736,7 +742,7 @@
           >View the confirmed award</a
         >.
       </aside>
-      <footer><span>Bidora User Guide</span><span>8 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>8 / 13</span></footer>
     </section>
     <section class="sheet" id="audit">
       <p class="kicker">Audit workflow</p>
@@ -793,7 +799,7 @@
         A matching hash confirms the exact PDF bytes. Compare the entered price
         with the PDF and evaluate the supplier separately.
       </aside>
-      <footer><span>Bidora User Guide</span><span>9 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>9 / 13</span></footer>
     </section>
     <section class="sheet" id="evidence">
       <p class="kicker">Audit workflow</p>
@@ -889,7 +895,7 @@
         Cardano metadata contains the digest of the proof verified on the local
         Midnight ledger.
       </aside>
-      <footer><span>Bidora User Guide</span><span>10 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>10 / 13</span></footer>
     </section>
     <section class="sheet" id="help">
       <p class="kicker">Reference</p>
@@ -975,7 +981,7 @@
           </tr>
         </tbody>
       </table>
-      <footer><span>Bidora User Guide</span><span>11 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>11 / 13</span></footer>
     </section>
     <section class="sheet" id="setup">
       <p class="kicker">Reference</p>
@@ -1028,10 +1034,31 @@ node scripts/test-midnight.mjs</pre>
       </p>
       <p class="meta">
         Source evidence includes the supplied wallet, supplier, buyer and audit
-        screenshots, plus captures of the confirmed Preprod award. Public
-        Midnight deployment remains pending.
+        screenshots, plus captures of the confirmed Cardano Preprod award.
+        The <a href="#midnight-deploy">Midnight deployment walkthrough</a> shows the separate testnet setup.
       </p>
-      <footer><span>Bidora User Guide</span><span>12 / 12</span></footer>
+      <footer><span>Bidora User Guide</span><span>12 / 13</span></footer>
+    </section>
+    <section class="sheet" id="midnight-deploy">
+      <p class="kicker">Developer setup</p>
+      <h1>Deploy to Midnight Preprod</h1>
+      <p class="lead">Use Lace to deploy Bidora’s contract and test an eligibility call with a fictional supplier.</p>
+      <p>After setting up the Midnight proof services on the previous page, run these commands from the repository root.</p>
+      <pre>npm --prefix tools/midnight-preprod ci
+npm --prefix tools/midnight-preprod run build
+npm --prefix tools/midnight-preprod start</pre>
+      <ol>
+        <li>Open the <a href="http://127.0.0.1:5176/">local deployment page</a>. In Lace, select <strong>Midnight Preprod</strong>. Request tNIGHT and register it to generate DUST. <a href="https://docs.midnight.network/guides/acquire-tokens">Wallet funding instructions</a>.</li>
+        <li>Click <strong>Connect Midnight Lace</strong>. Enter a Midnight Preprod Blockfrost project ID and create a separate private state password for this browser.</li>
+        <li>When Lace has spendable DUST, click <strong>Deploy with Lace</strong> and review the request. Keep the page open until it displays the confirmed address and transaction ID.</li>
+        <li>Read the public state, then click <strong>Run sample verification</strong> and approve the test call in Lace. Read the state again to check that the supplier count increased by one and the commitment changed.</li>
+      </ol>
+      <figure>
+        <img src="images/midnight-deploy-page.png" alt="Local deployment page with Connect Midnight Lace, Deploy with Lace, Run sample verification and Read public state" />
+        <figcaption>The deployment page before a wallet is connected. The sample uses compliance score 95 against a minimum of 80.</figcaption>
+      </figure>
+      <p class="meta">Public deployment is pending. The Supplier portal continues to verify Midnight proofs locally.</p>
+      <footer><span>Bidora User Guide</span><span>13 / 13</span></footer>
     </section>
   </body>
 </html>

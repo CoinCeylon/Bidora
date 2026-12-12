@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bidora Midnight Preprod</title>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Bidora developer tool</p>
+      <h1>Deploy to Midnight Preprod</h1>
+      <p>
+        Deploy Bidora’s Compact contract and verify it with a fictional
+        eligibility check.
+      </p>
+      <section>
+        <h2>Wallet</h2>
+        <button id="connect" disabled>Connect Midnight Lace</button>
+        <p id="address"></p>
+        <p id="dust"></p>
+        <a
+          href="https://docs.midnight.network/guides/acquire-tokens"
+          target="_blank"
+          rel="noreferrer"
+          >Fund a Midnight test wallet</a
+        >
+      </section>
+      <section>
+        <h2>Deployment</h2>
+        <label for="indexer">Midnight Preprod Blockfrost project ID</label>
+        <input type="password" id="indexer" autocomplete="off" />
+        <label for="password"
+          >Create a password for this browser’s private state store</label
+        >
+        <input type="password" id="password" autocomplete="new-password" />
+        <p class="hint">
+          Use at least 16 characters and three of uppercase, lowercase, numbers
+          and symbols. Use a separate password from your Lace wallet.
+        </p>
+        <button id="deploy" disabled>Deploy with Lace</button>
+        <label for="contract">Deployed contract address</label>
+        <input id="contract" spellcheck="false" autocomplete="off" />
+        <button id="verify" disabled>Run sample verification</button>
+        <button id="read" disabled>Read public state</button>
+        <p class="hint">
+          The sample uses a fictional credential with score 95 against a minimum
+          of 80.
+        </p>
+      </section>
+      <pre id="status" aria-live="polite">Loading the Midnight contract…</pre>
+    </main>
+    <script type="module" src="/src.js"></script>
+  </body>
+</html>
