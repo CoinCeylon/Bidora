@@ -1,0 +1,54 @@
+datasource db {
+ provider = "sqlite"
+ url = env("DATABASE_URL")
+}
+generator client {
+ provider = "prisma-client-js"
+}
+model RFQ {
+ id String @id @default(uuid())
+ title String
+ description String
+ budgetRange String
+ minComplianceScore Int @default(80)
+ deadline DateTime
+ status String @default("OPEN")
+ awardedBidId String?
+ cardanoCreateTxHash String?
+ cardanoAwardTxHash String?
+ createdAt DateTime @default(now())
+ bids Bid[]
+}
+model Bid {
+ id String @id @default(uuid())
+ rfqId String
+ rfq RFQ @relation(fields:[rfqId],references:[id])
+ supplierName String
+ supplierWallet String
+ quotedAmountLKR Int?
+ encryptedPayload String
+ iv String
+ wrappedKey String
+ documentHash String
+ cardanoTxHash String?
+ midnightProofHash String?
+ zkVerified Boolean @default(false)
+ createdAt DateTime @default(now())
+ @@unique([rfqId,documentHash])
+}
+model SupplierCredential {
+ id String @id @default(uuid())
+ rfqId String
+ commitment String
+ verified Boolean
+ expiresAt DateTime
+}
+model AuditEvent {
+ id String @id @default(uuid())
+ event String
+ rfqId String
+ docHash String
+ midnightProof String
+ txHash String? @unique
+ createdAt DateTime @default(now())
+}

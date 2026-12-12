@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bidora User Guide</title>
+    <style>
+      :root {
+        --blue: #244fcc;
+        --ink: #142341;
+        --slate: #41546f;
+        --border: #dbe4f3;
+        --pale: #eef4ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eaf0f9;
+        font:
+          14px/1.49 "Segoe UI",
+          Arial,
+          sans-serif;
+        color: var(--ink);
+      }
+      .sheet {
+        width: min(8.5in, 100%);
+        min-height: 11in;
+        margin: 18px auto;
+        padding: 0.58in 0.67in 0.66in;
+        background: white;
+        position: relative;
+        box-shadow: 0 7px 34px #20355d1c;
+      }
+      .kicker {
+        color: var(--blue);
+        font-weight: 760;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.13em;
+        margin: 0 0 0.42em;
+      }
+      h1 {
+        font-size: 36px;
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+        margin: 0.08em 0 0.37em;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.018em;
+        margin: 1.02em 0 0.35em;
+      }
+      p {
+        margin: 0.4em 0 0.8em;
+      }
+      .lead {
+        font-size: 16px;
+        line-height: 1.42;
+        color: var(--slate);
+        margin: 0 0 1.1em;
+      }
+      .cover h1 {
+        font-size: 51px;
+      }
+      .cover .lead {
+        font-size: 19px;
+      }
+      .cover figure {
+        margin: 0.2em 0 0.5em;
+      }
+      .meta {
+        font-size: 12px;
+        color: var(--slate);
+        margin-top: 1.32em;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1.06fr 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .split figure {
+        margin-top: 0;
+      }
+      .figures {
+        align-items: start;
+      }
+      .contents {
+        margin-top: 0;
+      }
+      .contents li {
+        margin: 0.18em 0;
+      }
+      li {
+        padding-left: 2px;
+        margin: 0 0 0.53em;
+      }
+      ol,
+      ul {
+        padding-left: 1.45em;
+        margin: 0.5em 0 0.85em;
+      }
+      a {
+        color: #1846bb;
+        text-underline-offset: 2px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin: 0.4em 0 1em;
+      }
+      th,
+      td {
+        padding: 9px 10px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        background: #e8f0ff;
+        color: #112c72;
+      }
+      tbody tr:nth-child(even) {
+        background: #f8faff;
+      }
+      .trouble td:first-child {
+        width: 31%;
+      }
+      .trouble td {
+        padding: 12px 10px;
+      }
+      figure {
+        margin: 0.65em 0 0.9em;
+        break-inside: avoid;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 3.25in;
+        object-fit: contain;
+        object-position: left center;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #f6f8ff;
+      }
+      .cover figure img {
+        max-height: 3.52in;
+        object-position: center;
+      }
+      .split figure img {
+        max-height: 4.65in;
+      }
+      .banner img {
+        max-height: 0.62in;
+      }
+      figcaption {
+        font-size: 11.5px;
+        color: var(--slate);
+        margin: 0.39em 0 0;
+      }
+      aside {
+        border-left: 3px solid #4169db;
+        background: var(--pale);
+        padding: 9px 12px;
+        margin: 0.66em 0;
+        color: #21395f;
+        font-size: 13px;
+      }
+      pre {
+        font:
+          12px/1.5 Consolas,
+          monospace;
+        border: 1px solid var(--border);
+        background: #f3f7ff;
+        border-radius: 5px;
+        padding: 10px 12px;
+        margin: 0.25em 0 0.7em;
+      }
+      code {
+        font-size: 0.92em;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        position: absolute;
+        bottom: 0.31in;
+        left: 0.67in;
+        right: 0.67in;
+        border-top: 1px solid var(--border);
+        padding-top: 7px;
+        font-size: 10px;
+        color: var(--slate);
+        display: flex;
+        justify-content: space-between;
+      }
+      @media screen and (max-width: 650px) {
+        .sheet {
+          min-height: 0;
+          margin: 0 0 12px;
+          padding: 25px 18px 45px;
+        }
+        .grid,
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .cover h1 {
+          font-size: 38px;
+        }
+        footer {
+          left: 18px;
+          right: 18px;
+          bottom: 15px;
+        }
+      }
+      #compare figure img,
+      #award figure img {
+        width: auto;
+        max-width: 100%;
+        max-height: 2.35in;
+      }
+      @page {
+        size: letter;
+        margin: 0;
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        .sheet {
+          width: 8.5in;
+          min-height: 11in;
+          margin: 0;
+          box-shadow: none;
+          break-after: page;
+        }
+        .sheet:last-child {
+          break-after: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="sheet cover">
+      <p class="kicker">Start here</p>
+      <h1>Bidora User Guide</h1>
+      <p class="lead">
+        Create a request for quotation, verify a supplier, seal a bid, check the
+        PDF, and award the winning bid.
+      </p>
+      <figure class="wide">
+        <img
+          src="images/overview.jpg"
+          alt="Bidora overview with Create RFQ, Quick demo, live statistics and recent RFQs"
+        />
+      </figure>
+      <div class="grid">
+        <div>
+          <h2>Run the workflow</h2>
+          <ol class="contents">
+            <li><a href="#start">Open Bidora and choose a mode</a></li>
+            <li><a href="#wallet">Connect and fund a wallet</a></li>
+            <li><a href="#rfq">Create and publish an RFQ</a></li>
+            <li><a href="#proof">Verify supplier eligibility</a></li>
+            <li><a href="#submit">Seal and submit the quotation</a></li>
+          </ol>
+        </div>
+        <div>
+          <h2>Review and verify</h2>
+          <ol class="contents" start="6">
+            <li><a href="#compare">Open and compare bids</a></li>
+            <li><a href="#award">Award a bid and check the history</a></li>
+            <li><a href="#audit">Verify a file and test tampering</a></li>
+            <li><a href="#evidence">Check the Preprod transaction</a></li>
+            <li><a href="#help">Troubleshoot and set up locally</a></li>
+          </ol>
+        </div>
+      </div>
+      <p class="meta">UniHack 2026 prototype. Updated 12 December 2026</p>
+      <footer><span>Bidora User Guide</span><span>1 / 12</span></footer>
+    </section>
+    <section class="sheet" id="start">
+      <p class="kicker">Getting started</p>
+      <h1>Open Bidora and choose a mode</h1>
+      <p class="lead">
+        If your workspace is already running, open Bidora and choose the
+        workflow you want to test.
+      </p>
+      <p>
+        <a href="http://127.0.0.1:3000/">Open Bidora on this computer</a>. Use
+        the browser where your wallet extension is installed for Cardano
+        actions. The local demo is also accessible without a wallet.
+      </p>
+      <h2>Choose your workflow</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Workflow</th>
+            <th>What to do</th>
+            <th>What to expect</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Local demo</td>
+            <td>
+              Leave the wallet disconnected. Open <b>Quick demo</b> or choose a
+              sample RFQ from <b>Recent RFQs</b>.
+            </td>
+            <td>
+              Records are marked <b>Local demo</b>. Eligible local RFQs can
+              fast-forward their deadline.
+            </td>
+          </tr>
+          <tr>
+            <td>Cardano Preprod</td>
+            <td>Connect a funded Lace or Eternl wallet on <b>Preprod</b>.</td>
+            <td>
+              Lace or Eternl asks for signatures. Confirmed records show a
+              <b>Preprod</b> link.
+            </td>
+          </tr>
+          <tr>
+            <td>Midnight proof</td>
+            <td>
+              Start the local proof services before generating eligibility.
+            </td>
+            <td>
+              <b>Midnight verified</b> means the cryptographic proof passed.
+              <b>Demo proof</b> means the eligibility check was simulated.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>Find the right screen</h2>
+      <ul>
+        <li>
+          <b>Overview</b> shows open RFQs, sealed bids, total bids and audit
+          events. Select an RFQ row for its details.
+        </li>
+        <li>
+          <b>Buyer</b> lets you create RFQs, search by title, select a request,
+          compare opened bids and record an award.
+        </li>
+        <li>
+          <b>Supplier</b> lets you check eligibility and submit an encrypted PDF
+          quotation.
+        </li>
+        <li>
+          <b>Audit explorer</b> checks document integrity and shows the event
+          history for the selected RFQ.
+        </li>
+      </ul>
+      <aside>
+        <b>Which mode am I in?</b> The <b>Demo workspace</b> banner means demo
+        tools are available. Check each record’s <b>Preprod</b> or
+        <b>Local demo</b> label and each bid’s proof badge.
+      </aside>
+      <h2>Use fictional data</h2>
+      <p>
+        Sample PDF links work from the browser edition in the guide folder. Keep
+        its examples folder alongside the guide.
+      </p>
+      <p>
+        This prototype uses one workspace. Role tabs provide navigation. Anyone
+        with access to the app can use the available roles. Use test
+        credentials, PDFs and funds.
+      </p>
+      <footer><span>Bidora User Guide</span><span>2 / 12</span></footer>
+    </section>
+    <section class="sheet" id="wallet">
+      <p class="kicker">Wallet setup</p>
+      <h1>Connect and fund a wallet</h1>
+      <p class="lead">
+        Use Cardano Preprod for on-chain RFQs, bid commitments and awards.
+      </p>
+      <ol>
+        <li>
+          In the wallet extension, choose <b>Preprod</b>. In Bidora, click
+          <b>Connect wallet</b> and choose <b>Lace</b> or <b>Eternl</b>. The
+          <b>Install</b> action opens the official store when Bidora cannot
+          detect the extension.
+        </li>
+        <li>
+          In the extension, check the Bidora origin and select the test account.
+          Click <b>Authorize</b>. Bidora shows <b>Lace connected</b> or
+          <b>Eternl connected</b>.
+        </li>
+        <li>
+          Click the connected wallet button. Copy the testnet address. If you
+          need funds, choose <b>Pre-production</b> and
+          <b>Receive test ada</b> at the
+          <a href="https://docs.cardano.org/cardano-testnets/tools/faucet"
+            >official Cardano faucet</a
+          >.
+        </li>
+        <li>
+          Back in Bidora, click <b>Check Preprod funds</b>. A green message
+          reports matched funds. Bidora requires at least 2 tADA in eligible
+          inputs.
+        </li>
+      </ol>
+      <div class="grid figures">
+        <figure class="">
+          <img
+            src="images/wallet-dialog.jpg"
+            alt="The wallet dialog detects installed extensions."
+          />
+          <figcaption>
+            The wallet dialog detects installed extensions.
+          </figcaption>
+        </figure>
+        <figure class="">
+          <img
+            src="images/preprod-funds.jpg"
+            alt="The funds check confirms the Preprod inputs."
+          />
+          <figcaption>The funds check confirms the Preprod inputs.</figcaption>
+        </figure>
+      </div>
+      <aside>
+        Preview and Preprod share the testnet network ID. Select
+        <b>Preprod</b> by name and confirm your funds in Bidora. Wallet
+        passwords and recovery phrases belong in the wallet extension.
+      </aside>
+      <p>
+        Use <b>Disconnect</b> from the wallet panel to return to the local demo.
+        Reconnect if you switch accounts or open a new browser tab.
+      </p>
+      <p><a href="https://www.lace.io/faq">Lace wallet help</a></p>
+      <footer><span>Bidora User Guide</span><span>3 / 12</span></footer>
+    </section>
+    <section class="sheet" id="rfq">
+      <p class="kicker">Buyer workflow</p>
+      <h1>Create and publish an RFQ</h1>
+      <p class="lead">
+        An RFQ is a request for quotation. Set the eligibility threshold and
+        closing time before suppliers submit.
+      </p>
+      <div class="split">
+        <div>
+          <ol>
+            <li>
+              Open <b>Overview</b> or <b>Buyer</b> and click <b>Create RFQ</b>.
+              Or use <b>Prepare test RFQ</b> after the Preprod funds check.
+            </li>
+            <li>
+              Enter the title, requirements, budget range, a future deadline and
+              a minimum score from 0 to 100.
+            </li>
+            <li>
+              For a local RFQ, click <b>Publish RFQ</b>. With your Preprod
+              wallet connected, click <b>Review in wallet</b>, review the
+              testnet fee and approve in the extension.
+            </li>
+            <li>
+              Wait for Bidora to confirm. Open the request in <b>Buyer</b> and
+              use <b>Open supplier view</b> to test a quotation.
+            </li>
+          </ol>
+          <h2>Example fields</h2>
+          <p>
+            <b>Title</b> Preprod verification test RFQ<br /><b>Requirements</b>
+            Quote for network setup<br /><b>Budget range</b> Test only<br /><b
+              >Deadline</b
+            >
+            A future time in your browser<br /><b>Minimum score</b> 80
+          </p>
+        </div>
+        <figure class="">
+          <img
+            src="images/rfq-form.jpg"
+            alt="The prefilled test RFQ can be edited before signing."
+          />
+          <figcaption>
+            The prefilled test RFQ can be edited before signing.
+          </figcaption>
+        </figure>
+      </div>
+      <aside>
+        For a quicker Preprod award test, create a separate RFQ with a deadline
+        about <b>25 minutes ahead</b>. Sign the creation and submit one test
+        quotation before it closes. The short test used <b>RFQ-5862e2db</b>,
+        with a deadline of <b>3:10 AM Sri Lanka time on 12 December 2026</b>.
+        Use the deadline displayed on your new RFQ when repeating the test.
+      </aside>
+      <p>
+        <a
+          href="https://preprod.cexplorer.io/tx/119823556e413dc764af1f2e3360d3ac8fd9918f5b985872f11051c2745f3c36"
+          >View the recorded RFQ creation transaction</a
+        >
+      </p>
+      <footer><span>Bidora User Guide</span><span>4 / 12</span></footer>
+    </section>
+    <section class="sheet" id="proof">
+      <p class="kicker">Supplier workflow</p>
+      <h1>Verify supplier eligibility</h1>
+      <p class="lead">
+        Use an open RFQ. Keep Docker Desktop and the Bidora proof containers
+        running for the real proof.
+      </p>
+      <ol>
+        <li>
+          Open <b>Supplier</b> and choose the RFQ. Check its minimum compliance
+          score and deadline.
+        </li>
+        <li>
+          For the test RFQ with a minimum of 80, enter fictional Tax ID
+          <b>TEST-123456</b> and a compliance score of <b>95</b>. Tick
+          <b>Active business registration</b>.
+        </li>
+        <li>
+          Click <b>Generate Midnight proof</b>. Bidora opens the quotation form
+          when the check succeeds.
+        </li>
+      </ol>
+      <div class="grid figures">
+        <figure class="">
+          <img
+            src="images/eligibility.jpg"
+            alt="Enter the fictional eligibility details."
+          />
+          <figcaption>Enter the fictional eligibility details.</figcaption>
+        </figure>
+        <figure class="">
+          <img
+            src="images/proof-verified.jpg"
+            alt="Green confirms local cryptographic verification."
+          />
+          <figcaption>
+            Green confirms local cryptographic verification.
+          </figcaption>
+        </figure>
+      </div>
+      <h2>Read the result</h2>
+      <ul>
+        <li>
+          <b>Midnight verified</b> means the local Midnight verifier accepted a
+          real proof for the test inputs. Public Midnight deployment remains
+          pending.
+        </li>
+        <li>
+          <b>Demo proof</b> means the application used its offline simulation.
+          This can happen in demo mode if the proof server is unreachable.
+        </li>
+        <li>
+          <b>Supplier does not meet eligibility requirements</b> means the score
+          is below the minimum or registration is inactive. To see this, try
+          score <b>79</b> with a minimum of <b>80</b>.
+        </li>
+      </ul>
+      <aside>
+        You can stop at the green badge if you only want to demonstrate proof
+        generation. The proof step needs no wallet signature. Use the receipt
+        within 15 minutes to submit a bid.
+      </aside>
+      <footer><span>Bidora User Guide</span><span>5 / 12</span></footer>
+    </section>
+    <section class="sheet" id="submit">
+      <p class="kicker">Supplier workflow</p>
+      <h1>Seal and submit a quotation</h1>
+      <p class="lead">
+        Enter the company and amount shown in the PDF. The app hashes the PDF
+        and encrypts it with the amount before upload.
+      </p>
+      <div class="split">
+        <div>
+          <ol>
+            <li>
+              After proof generation, enter the company name and whole LKR
+              amount. For the second test bid, enter
+              <b>Blue Harbour Systems</b> and <b>130000</b>.
+            </li>
+            <li>
+              Upload the
+              <a href="examples/Bidora-midnight-quotation.pdf"
+                >Blue Harbour sample PDF</a
+              >. Use a PDF up to 3 MB. Upload a distinct PDF for each separate
+              bid on the same RFQ.
+            </li>
+            <li>
+              For Preprod, click <b>Seal and sign in wallet</b>. Review the fee
+              and approve in Lace or Eternl. In a disconnected local demo, click
+              <b>Seal and submit bid</b>.
+            </li>
+            <li>
+              Wait for <b>Quotation sealed</b>. Open <b>Buyer</b> and check that
+              the quotation count increased and the new bid carries the expected
+              proof badge.
+            </li>
+          </ol>
+        </div>
+        <figure class="">
+          <img
+            src="images/quotation-form.jpg"
+            alt="Use the company and amount from the sample PDF."
+          />
+          <figcaption>
+            Use the company and amount from the sample PDF.
+          </figcaption>
+        </figure>
+      </div>
+      <figure class="banner">
+        <img
+          src="images/bid-confirmed.jpg"
+          alt="Success shows the PDF hash after the bid has been saved."
+        />
+        <figcaption>
+          Success shows the PDF hash after the bid has been saved.
+        </figcaption>
+      </figure>
+      <h2>Sign an older locally sealed bid</h2>
+      <p>
+        On an open Preprod RFQ, demo mode may show
+        <b>Step 4 · Sign existing bid</b> for a local bid left by an older
+        workflow. Connect your wallet and select
+        <b>Sign existing bid in wallet</b>. Confirm only if it is your document.
+        Bidora attaches the confirmed transaction to that bid.
+      </p>
+      <aside>
+        If you reject the wallet request, the form stays available. If a
+        transaction ID already appeared, check its Preprod status and the Buyer
+        page before retrying.
+      </aside>
+      <footer><span>Bidora User Guide</span><span>6 / 12</span></footer>
+    </section>
+    <section class="sheet" id="compare">
+      <p class="kicker">Buyer workflow</p>
+      <h1>Open and compare bids</h1>
+      <p class="lead">
+        Return to the same RFQ in Buyer. The closing time determines when
+        prices, PDFs and the award action appear.
+      </p>
+      <ol>
+        <li>
+          Use the RFQ selector or search the <b>All RFQs</b> table by title.
+        </li>
+        <li>
+          Before the deadline, check that the bids display <b>Sealed</b>. You
+          can see the supplier name and proof status.
+        </li>
+        <li>
+          At or after the closing time, refresh <b>Buyer</b>. The quotation
+          amounts appear. Click <b>Download PDF</b> to review a quotation and
+          compare the PDF against the entered amount.
+        </li>
+      </ol>
+      <figure class="">
+        <img
+          src="images/sealed-bids.jpg"
+          alt="The Preprod example has two sealed bids and two different proof badges."
+        />
+        <figcaption>
+          The Preprod example has two sealed bids and two different proof
+          badges.
+        </figcaption>
+      </figure>
+      <h2>Try the local deadline demo</h2>
+      <p>
+        Choose an open local RFQ with local bids and click
+        <b>Fast-Forward Deadline (Demo)</b>. The button only applies to eligible
+        local RFQs. Preprod-linked RFQs and bids use the scheduled deadline.
+      </p>
+      <figure class="">
+        <img
+          src="images/revealed-bid.jpg"
+          alt="Local demo after the deadline. The price and award action become available."
+        />
+        <figcaption>
+          Local demo after the deadline. The price and award action become
+          available.
+        </figcaption>
+      </figure>
+      <footer><span>Bidora User Guide</span><span>7 / 12</span></footer>
+    </section>
+    <section class="sheet" id="award">
+      <p class="kicker">Buyer workflow</p>
+      <h1>Record an award</h1>
+      <p class="lead">
+        Award one quotation after the RFQ closes. Review the price, document and
+        eligibility before choosing.
+      </p>
+      <ol>
+        <li>
+          Open the closed RFQ in <b>Buyer</b> and locate the chosen quotation.
+          For the test case, Blue Harbour Systems demonstrates a locally
+          verified Midnight proof.
+        </li>
+        <li>
+          For the Preprod RFQ, connect your testnet wallet. Click
+          <b>Award bid</b> under the chosen quotation, review the fee and
+          approve. For a disconnected local RFQ, click <b>Award bid</b> to
+          record the local demo award.
+        </li>
+        <li>
+          Wait for <b>Award recorded</b>. Check for the <b>Awarded</b> status
+          and the winning bid’s badge.
+        </li>
+        <li>
+          Open <b>Audit explorer</b> and select the same RFQ. Look for
+          <b>TENDER AWARDED</b>. If signed on Preprod, follow that event’s
+          <b>Preprod</b> link.
+        </li>
+      </ol>
+      <figure class="">
+        <img
+          src="images/award-preprod.jpg"
+          alt="Blue Harbour Systems is awarded the Preprod quotation at LKR 130,000."
+        />
+        <figcaption>
+          Blue Harbour Systems won the short Preprod test at LKR 130,000.
+        </figcaption>
+      </figure>
+      <figure class="">
+        <img
+          src="images/award-preprod-history.jpg"
+          alt="Audit history lists TENDER AWARDED, BID SEALED and RFQ CREATED with Preprod links."
+        />
+        <figcaption>
+          The audit history links all three events to Cardano Preprod.
+        </figcaption>
+      </figure>
+      <aside>
+        The award for <b>RFQ-5862e2db</b> was confirmed in Preprod block
+        <b>5,518,049</b>. Its metadata matches the winning PDF hash and the
+        locally verified Midnight proof digest.
+        <a
+          href="https://preprod.cexplorer.io/tx/90bd1673de19d8c5ff9ab2a01280d68b9ee934639c9d289313216f6f28006b2b"
+          >View the confirmed award</a
+        >.
+      </aside>
+      <footer><span>Bidora User Guide</span><span>8 / 12</span></footer>
+    </section>
+    <section class="sheet" id="audit">
+      <p class="kicker">Audit workflow</p>
+      <h1>Verify the PDF and test tampering</h1>
+      <p class="lead">
+        Bidora compares the SHA-256 fingerprint of the selected PDF with the
+        document hash recorded for the bid.
+      </p>
+      <ol>
+        <li>
+          Open <b>Audit explorer</b>. Choose the RFQ, then select the correct
+          quotation. The dropdown shows the supplier label and a short document
+          hash.
+        </li>
+        <li>
+          Leave <b>Choose File</b> empty to check the stored PDF, or upload the
+          original. Click <b>Verify Integrity against Cardano</b> for a Preprod
+          bid or <b>Verify local integrity</b> for a local bid.
+        </li>
+        <li>
+          For the earlier demo-proof bid on RFQ-5b9c604c, select
+          <b>TEST-123456</b> and use the
+          <a href="examples/Bidora-test-quote.pdf">original PDF</a>. It should
+          show <b>VERIFIED AUTHENTIC</b>. Select the
+          <a href="examples/Bidora-tamper-test.pdf">altered test PDF</a> and
+          verify again. Expect <b>TAMPER DETECTED — HASH MISMATCH</b>.
+        </li>
+      </ol>
+      <div class="grid figures">
+        <figure class="">
+          <img
+            src="images/authentic-pdf.jpg"
+            alt="Original PDF. The two hashes match."
+          />
+          <figcaption>Original PDF. The two hashes match.</figcaption>
+        </figure>
+        <figure class="">
+          <img
+            src="images/changed-pdf.jpg"
+            alt="Altered test PDF. The hashes differ."
+          />
+          <figcaption>Altered test PDF. The hashes differ.</figcaption>
+        </figure>
+      </div>
+      <h2>Try the stored-file simulation</h2>
+      <p>
+        On a disposable local bid, leave the optional file field empty, click
+        <b>Simulate File Tampering</b> and verify. Click the simulation button
+        again to restore the changed byte, then verify again. For a Preprod bid,
+        use the optional file picker to compare copies without changing the
+        stored quotation.
+      </p>
+      <aside>
+        A matching hash confirms the exact PDF bytes. Compare the entered price
+        with the PDF and evaluate the supplier separately.
+      </aside>
+      <footer><span>Bidora User Guide</span><span>9 / 12</span></footer>
+    </section>
+    <section class="sheet" id="evidence">
+      <p class="kicker">Audit workflow</p>
+      <h1>Check the Preprod evidence</h1>
+      <p class="lead">
+        Use the explorer link beside an event to confirm what the blockchain
+        recorded.
+      </p>
+      <ol>
+        <li>
+          In <b>Audit explorer</b>, choose the RFQ and find <b>RFQ CREATED</b>,
+          <b>BID SEALED</b> or <b>TENDER AWARDED</b>.
+        </li>
+        <li>
+          Click <b>Preprod</b>. On Cexplorer, check the network, block and
+          transaction hash, then open <b>Metadata</b>.
+        </li>
+        <li>
+          Look for label <b>2026</b>, the matching <b>rfqId</b> and event, and
+          the document or RFQ hash. For a bid with a proof, compare the
+          <b>midnightProof</b> value with the commitment shown in Bidora.
+        </li>
+      </ol>
+      <figure class="">
+        <img
+          src="images/explorer.jpg"
+          alt="Recorded RFQ creation on Cexplorer. The fee was paid in test ADA."
+        />
+        <figcaption>
+          Recorded RFQ creation on Cexplorer. The fee was paid in test ADA.
+        </figcaption>
+      </figure>
+      <h2>Recorded examples</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>RFQ created</td>
+            <td>
+              <a
+                href="https://preprod.cexplorer.io/tx/119823556e413dc764af1f2e3360d3ac8fd9918f5b985872f11051c2745f3c36"
+                >RFQ-5b9c604c creation</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>First bid</td>
+            <td>
+              <a
+                href="https://preprod.cexplorer.io/tx/2f6cbdca6af2b209b66060cc8f88aaef9677a35fe89f6739f457c3060db950e2"
+                >Sealed bid with the demo commitment</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>Second bid</td>
+            <td>
+              <a
+                href="https://preprod.cexplorer.io/tx/ef836d9935b517c979d97f543892e5700c5e38b115eeccf928324786b9d47792"
+                >Blue Harbour Systems bid with a locally verified proof</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>Short award test</td>
+            <td>
+              <a
+                href="https://preprod.cexplorer.io/tx/824128b9de6291621a75c0ebcbd818e605f08b8d09d9382474f27ce89bc9fd9e"
+                >RFQ-5862e2db creation</a
+              >
+              and
+              <a
+                href="https://preprod.cexplorer.io/tx/13d88e9ef9e27152a9c8afe9b40b1a7e9b0b5aef8bdc29999b0d7309a7351157"
+                >verified Blue Harbour Systems bid</a
+              >
+              and
+              <a
+                href="https://preprod.cexplorer.io/tx/90bd1673de19d8c5ff9ab2a01280d68b9ee934639c9d289313216f6f28006b2b"
+                >confirmed award</a
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <aside>
+        Cardano stores public commitments and event metadata. The PDF, entered
+        price and supplier tax ID stay off-chain. For the second bid, the
+        Cardano metadata contains the digest of the proof verified on the local
+        Midnight ledger.
+      </aside>
+      <footer><span>Bidora User Guide</span><span>10 / 12</span></footer>
+    </section>
+    <section class="sheet" id="help">
+      <p class="kicker">Reference</p>
+      <h1>Troubleshooting</h1>
+      <p class="lead">
+        Use the message shown in Bidora to decide what to try next.
+      </p>
+      <table class="trouble">
+        <thead>
+          <tr>
+            <th>What you see</th>
+            <th>What to do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Install</b> for a wallet you already have</td>
+            <td>
+              Check the extension is enabled and can access localhost in that
+              browser. Refresh and reopen <b>Connect wallet</b>.
+            </td>
+          </tr>
+          <tr>
+            <td><b>Switch to Cardano Preprod</b></td>
+            <td>
+              Change the network in your wallet, reconnect, then run
+              <b>Check Preprod funds</b>. Allow the faucet transfer time to be
+              indexed.
+            </td>
+          </tr>
+          <tr>
+            <td><b>User rejected transaction</b></td>
+            <td>
+              If you intend to proceed, retry and approve the request in the
+              wallet. If you already have a transaction hash, check its status
+              first.
+            </td>
+          </tr>
+          <tr>
+            <td><b>Waiting for Cardano confirmation</b></td>
+            <td>
+              Keep the tab open. If it times out, check the hash in Cexplorer
+              and refresh the Buyer or Audit page before trying again.
+            </td>
+          </tr>
+          <tr>
+            <td><b>Demo proof</b> or a proof error</td>
+            <td>
+              Check the Docker proof server and native verifier. Use fictional
+              inputs, an open RFQ and an eligible score. If the receipt expired,
+              generate a new proof.
+            </td>
+          </tr>
+          <tr>
+            <td><b>Award bid</b> is missing</td>
+            <td>
+              Confirm the RFQ and deadline in <b>Buyer</b>. Refresh once it
+              closes. An awarded RFQ has a winner already. An altered quotation
+              shows a hash mismatch.
+            </td>
+          </tr>
+          <tr>
+            <td><b>Hash mismatch</b> on an original file</td>
+            <td>
+              Select the correct bid. Use the exact submitted PDF or clear the
+              file field to test the stored copy. An edited or re-exported PDF
+              can have a different hash.
+            </td>
+          </tr>
+          <tr>
+            <td>PDF already sealed</td>
+            <td>
+              Check the existing bid in Buyer. For a new bid on the same RFQ,
+              submit a different quotation PDF.
+            </td>
+          </tr>
+          <tr>
+            <td>Bidora page is unreachable</td>
+            <td>
+              Start the local server using the instructions on the next page and
+              return to port 3000.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <footer><span>Bidora User Guide</span><span>11 / 12</span></footer>
+    </section>
+    <section class="sheet" id="setup">
+      <p class="kicker">Reference</p>
+      <h1>Run and maintain the guide</h1>
+      <p class="lead">
+        For the person setting up Bidora or preparing a repeatable
+        demonstration.
+      </p>
+      <h2>Start the local app</h2>
+      <p>
+        From the repository root, use Node.js 24 and npm. Run the first three
+        commands on a fresh checkout. On subsequent sessions, use the last
+        command to start the existing build.
+      </p>
+      <pre>
+npm ci
+npm run setup
+npm run build
+npm start -- -H 127.0.0.1</pre>
+      <p>
+        Open <a href="http://127.0.0.1:3000/">Bidora on port 3000</a>. The first
+        setup creates an SQLite database, sample records, an environment file
+        and local encryption keys. Keep the database and its encryption key
+        together for backups.
+      </p>
+      <h2>Start the Midnight proof services on Windows</h2>
+      <p>
+        Start Docker Desktop and wait for its engine. Run these commands from
+        the repo root. For the local verifier, leave
+        <code>MIDNIGHT_CONTRACT_ADDRESS</code> empty. The setup builds the
+        verifier and starts the Docker containers.
+      </p>
+      <pre>
+pwsh -File scripts/setup-midnight.ps1
+node scripts/test-midnight.mjs</pre>
+      <p>
+        Koios is the default Cardano provider. If you use Blockfrost, set a
+        Preprod project key in <code>BLOCKFROST_PROJECT_ID</code> on the server
+        and restart.
+        <a href="https://docs.midnight.network/relnotes/support-matrix"
+          >Midnight compatibility matrix</a
+        >.
+      </p>
+      <h2>Maintain this guide with product changes</h2>
+      <p>
+        Update the guide’s steps, labels, examples and screenshots in the same
+        change as the feature. Capture examples using fictional data. Re-export
+        the PDF and check the affected pages. The guidebook source lives at
+        <code>docs/user-guide/guide.html</code>.
+      </p>
+      <p class="meta">
+        Source evidence includes the supplied wallet, supplier, buyer and audit
+        screenshots, plus captures of the confirmed Preprod award. Public
+        Midnight deployment remains pending.
+      </p>
+      <footer><span>Bidora User Guide</span><span>12 / 12</span></footer>
+    </section>
+  </body>
+</html>

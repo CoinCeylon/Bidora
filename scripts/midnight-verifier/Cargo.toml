@@ -1,0 +1,12 @@
+[package]
+name = "bidora-midnight-verifier"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+base-crypto = { package = "midnight-base-crypto", version = "=1.1.1" }
+ledger = { package = "midnight-ledger-v9", version = "=1.0.2", features = ["proof-verifying"] }
+serialize = { package = "midnight-serialize", version = "=1.2.1" }
+storage = { package = "midnight-storage", version = "=3.1.0" }
+transient-crypto = { package = "midnight-transient-crypto", version = "=3.1.0" }

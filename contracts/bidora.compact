@@ -1,0 +1,15 @@
+pragma language_version >= 0.14.0;
+import CompactStandardLibrary;
+export ledger verifiedSupplierCount: Counter;
+export ledger lastVerifiedCommitment: Bytes<32>;
+witness privateSupplierTaxId(): Bytes<32>;
+witness privateComplianceScore(): Uint<32>;
+witness privateIsActiveRegistration(): Boolean;
+export circuit verifySupplierEligibility(minRequiredScore: Uint<32>, rfqCommitment: Bytes<32>): Bytes<32> {
+  assert(privateIsActiveRegistration(), "Inactive registration");
+  assert(privateComplianceScore() >= minRequiredScore, "Insufficient score");
+  const commitment = persistentHash<Vector<2, Bytes<32>>>([privateSupplierTaxId(), rfqCommitment]);
+  verifiedSupplierCount.increment(1);
+  lastVerifiedCommitment = disclose(commitment);
+  return disclose(commitment);
+}

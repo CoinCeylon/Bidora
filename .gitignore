@@ -1,0 +1,20 @@
+node_modules
+.next
+.env
+.env.*
+!.env.example
+*.db*
+*.log
+*.tsbuildinfo
+contracts/managed
+*.pem
+test-results
+midnight-providers.mjs
+/tmp/
+/output/
+/scripts/midnight-verifier/target/
+__pycache__/
+# Working copies of the checked-in guide examples.
+/Bidora-tamper-test.pdf
+/Bidora-test-quote.pdf
+/BIDORA_AGENT_SPEC.md
