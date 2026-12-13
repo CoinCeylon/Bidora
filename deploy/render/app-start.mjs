@@ -8,9 +8,9 @@ import { isProofRequest, proxy } from "./proxy.mjs";
 const required = {
   DATABASE_URL: /^postgres(?:ql)?:\/\//,
   BIDORA_ACCESS_PASSWORD: /^.{20,}$/,
-  BIDORA_PROVER_TOKEN: /^[a-f0-9]{64}$/,
+  BIDORA_PROVER_TOKEN: /^(?:[a-f0-9]{64}|[A-Za-z0-9+/]{43}=)$/,
   BIDORA_PRIVATE_KEY_BASE64: /^[A-Za-z0-9+/=]+$/,
-  ENCRYPTION_SECRET: /^[a-f0-9]{64}$/,
+  ENCRYPTION_SECRET: /^(?:[a-f0-9]{64}|[A-Za-z0-9+/]{43}=)$/,
   MIDNIGHT_CONTRACT_ADDRESS: /^[a-f0-9]{64}$/i,
 };
 for (const [name, pattern] of Object.entries(required)) {

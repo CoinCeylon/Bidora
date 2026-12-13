@@ -4,7 +4,9 @@ import { createServer } from "node:http";
 import { isProofRequest, proxy } from "./proxy.mjs";
 
 const token = process.env.BIDORA_PROVER_TOKEN?.trim();
-if (!/^[a-f0-9]{64}$/.test(token ?? "")) throw new Error("Configure BIDORA_PROVER_TOKEN.");
+if (!/^(?:[a-f0-9]{64}|[A-Za-z0-9+/]{43}=)$/.test(token ?? "")) {
+  throw new Error("Configure BIDORA_PROVER_TOKEN.");
+}
 const expected = Buffer.from("Bearer " + token);
 const origin = new URL("http://127.0.0.1:6300");
 const executable = "/nix/store/aakfv88mnizxzc6s7cq26p3q30ydq7ad-ledger-1.0.2/bin/midnight-proof-server";
