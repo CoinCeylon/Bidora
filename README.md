@@ -6,6 +6,8 @@ Bidora is a local procurement prototype for buyer teams comparing business quota
 
 [Watch the captioned demo](./Bidora-demo.mp4)
 
+[Try BidoraWeb](https://bidoraweb.vercel.app/) to explore the sample RFQ dashboard, supplier workflow, and simulated award without a wallet. **Open Preprod workspace** leads to the password-protected test workspace.
+
 [Read the illustrated user guide](./docs/user-guide/Bidora-User-Guide.pdf) or open the [browser edition and sample files](./docs/user-guide/README.md).
 
 [Technical guide and platform setup](./docs/technical-guide/README.md)

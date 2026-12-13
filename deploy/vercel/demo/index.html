@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bidora · Procurement demo</title>
+    <link rel="stylesheet" href="/demo.css">
+    <script type="module" src="/demo.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="shell nav">
+        <a class="brand" href="/"><span aria-hidden="true">◈</span> Bidora</a>
+        <a class="button secondary" href="/workspace">Open Preprod workspace</a>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="label">Interactive demo</p>
+          <h1 id="title">Private bids.<br><span>Verifiable procurement.</span></h1>
+          <p>Try a fictional procurement from publishing an RFQ through sealing, opening, and awarding a bid.</p>
+          <p class="note">Runs in this browser. No wallet or test funds needed.</p>
+          <a class="button" href="#quick-demo">Quick demo</a>
+        </div>
+        <img src="/demo-vault.svg" alt="">
+      </section>
+      <section id="demo-stats" class="stats" aria-label="Fictional workspace counts"></section>
+      <section class="panel requests" aria-labelledby="requests-heading">
+        <div class="heading"><h2 id="requests-heading">Recent RFQs</h2><span class="note">Sample data</span></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Request for quotation</th><th>Budget range</th><th>Deadline</th><th>Bids</th><th>Status</th></tr></thead>
+            <tbody id="requests"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="supplier-demo" class="workspace" aria-label="Supplier portal and buyer preview">
+        <div class="panel">
+          <h2>Supplier portal</h2>
+          <form id="eligibility" class="demo-form">
+            <label>Request for quotation <select id="request-picker"></select></label>
+            <label>Compliance score <input name="score" type="number" min="0" max="100" required value="95"></label>
+            <label class="check"><input name="active" type="checkbox" checked> Active registration</label>
+            <button type="submit">Check demo eligibility</button>
+          </form>
+          <form id="quotation" class="demo-form" hidden>
+            <h3>Submit sample quotation</h3>
+            <label>Company name <input name="company" required maxlength="80" value="Blue Harbour Systems"></label>
+            <label>Amount (LKR) <input name="amount" type="number" min="1" max="2147483647" required></label>
+            <label>Quotation PDF · optional, up to 3 MB <input name="pdf" type="file" accept=".pdf,application/pdf"></label>
+            <button type="submit">Seal and submit demo bid</button>
+          </form>
+          <p id="supplier-status" class="notice" role="status"></p>
+        </div>
+        <div class="panel"><h2>Buyer preview</h2><div id="buyer-preview"></div></div>
+      </section>
+      <section id="quick-demo" class="workspace" aria-label="Procurement walkthrough">
+        <div class="panel workflow">
+          <div class="heading"><h2>RFQ walkthrough</h2><button id="reset" class="secondary" type="button">Reset demo</button></div>
+          <ol id="steps" aria-label="Demo progress"></ol>
+          <article id="current" aria-labelledby="step-title"></article>
+          <p id="notice" class="notice" role="status"></p>
+        </div>
+        <aside class="panel audit">
+          <h2>Demo audit trail</h2>
+          <p>Events are simulated in this walkthrough.</p>
+          <ol id="events"></ol>
+          <p id="empty">Publish the RFQ to add the first event.</p>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
