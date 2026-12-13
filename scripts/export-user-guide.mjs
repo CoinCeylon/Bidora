@@ -2,11 +2,12 @@ import { access } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 
-const source = new URL("../docs/user-guide/guide.html", import.meta.url);
-const output = new URL(
-  "../docs/user-guide/Bidora-User-Guide.pdf",
-  import.meta.url,
-);
+const technical = process.argv.includes("--technical");
+const directory = technical ? "technical-guide" : "user-guide";
+const title = technical ? "Bidora-Technical-Guide" : "Bidora-User-Guide";
+const root = new URL(`../docs/${directory}/`, import.meta.url);
+const source = new URL("guide.html", root);
+const output = new URL(`${title}.pdf`, root);
 const browser = await chromium.launch({
   channel: process.env.BIDORA_GUIDE_BROWSER ?? "chrome",
 });

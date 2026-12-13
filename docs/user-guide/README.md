@@ -14,3 +14,5 @@ When a feature changes, edit the guide source, update affected figures and revie
 Run `python scripts/export-user-guide-docx.py` to generate an editable Word edition from the same source. It requires `python-docx`, `lxml` and Pillow. Both exports embed the screenshots. If someone edits the Word edition directly, apply the same changes to the HTML source before regenerating the exports.
 
 The guide uses cropped walkthrough screenshots with fictional data. The recorded Preprod RFQs, bids and award link to their confirmed transactions.
+
+After exporting both guides, run `python scripts/export-guide-bundles.py` to refresh the shareable bundles.

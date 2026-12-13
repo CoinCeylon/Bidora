@@ -32,6 +32,7 @@ model Bid {
  documentHash String
  cardanoTxHash String?
  midnightProofHash String?
+ midnightTxHash String?
  zkVerified Boolean @default(false)
  createdAt DateTime @default(now())
  @@unique([rfqId,documentHash])
@@ -40,6 +41,7 @@ model SupplierCredential {
  id String @id @default(uuid())
  rfqId String
  commitment String
+ midnightTxHash String? @unique
  verified Boolean
  expiresAt DateTime
 }

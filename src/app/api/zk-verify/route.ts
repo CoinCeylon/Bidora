@@ -13,13 +13,19 @@ export const POST = route(async (r) => {
     str(tax),
   );
   const receipt = await db.supplierCredential.create({
-    data: { rfqId, ...proof, expiresAt: new Date(Date.now() + 900000) },
+    data: {
+      rfqId,
+      verified: proof.verified,
+      commitment: proof.commitment,
+      midnightTxHash: proof.midnightTxHash,
+      expiresAt: new Date(Date.now() + 900000),
+    },
   });
   return {
     ...receipt,
     verification: !receipt.verified
       ? "demo"
-      : process.env.MIDNIGHT_CONTRACT_ADDRESS
+      : receipt.midnightTxHash
         ? "on-chain"
         : "local",
   };

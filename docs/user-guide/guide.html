@@ -289,7 +289,7 @@
           </ol>
         </div>
       </div>
-      <p class="meta">UniHack 2026 prototype. Updated 12 December 2026</p>
+      <p class="meta">UniHack 2026 prototype. Updated 13 December 2026</p>
       <footer><span>Bidora User Guide</span><span>1 / 13</span></footer>
     </section>
     <section class="sheet" id="start">
@@ -339,7 +339,8 @@
               Start the local proof services before generating eligibility.
             </td>
             <td>
-              <b>Midnight verified</b> means the cryptographic proof passed.
+              <b>Midnight local verified</b> or <b>Midnight Preprod verified</b>
+              shows where the cryptographic check passed.
               <b>Demo proof</b> means the eligibility check was simulated.
             </td>
           </tr>
@@ -537,20 +538,22 @@
         </figure>
         <figure class="">
           <img
-            src="images/proof-verified.jpg"
-            alt="Green confirms local cryptographic verification."
+            src="images/midnight-preprod-receipt.png"
+            alt="The confirmed Midnight Preprod badge and transaction appear above the quotation fields."
           />
           <figcaption>
-            Green confirms local cryptographic verification.
+            A confirmed Midnight Preprod receipt shows the transaction.
           </figcaption>
         </figure>
       </div>
       <h2>Read the result</h2>
       <ul>
         <li>
-          <b>Midnight verified</b> means the local Midnight verifier accepted a
-          real proof for the test inputs. See <a href="#midnight-deploy">Deploy to
-          Midnight Preprod</a> for the confirmed public testnet example.
+          <b>Midnight local verified</b> means the local verifier accepted a
+          cryptographic proof. <b>Midnight Preprod verified</b> means the
+          configured operator wallet’s contract call confirmed on the public
+          testnet. Copy the <b>Midnight transaction</b> hash to search in
+          <b>Preprod explorer</b>.
         </li>
         <li>
           <b>Demo proof</b> means the application used its offline simulation.
@@ -564,8 +567,9 @@
       </ul>
       <aside>
         You can stop at the green badge if you only want to demonstrate proof
-        generation. The proof step needs no wallet signature. Use the receipt
-        within 15 minutes to submit a bid.
+        generation. In Preprod mode the operator wallet pays tDUST and Bidora
+        waits for confirmation. The supplier can use the receipt for 15 minutes.
+        A Cardano quotation still needs its own wallet signature.
       </aside>
       <footer><span>Bidora User Guide</span><span>5 / 13</span></footer>
     </section>
@@ -944,9 +948,9 @@
           <tr>
             <td><b>Demo proof</b> or a proof error</td>
             <td>
-              Check the Docker proof server and native verifier. Use fictional
-              inputs, an open RFQ and an eligible score. If the receipt expired,
-              generate a new proof.
+              Check the Docker proof server and an eligible score. For Midnight
+              Preprod also check the operator wallet’s sync and spendable tDUST.
+              If a transaction was attempted, check it before retrying.
             </td>
           </tr>
           <tr>
@@ -1032,6 +1036,7 @@ node scripts/test-midnight.mjs</pre>
         the PDF and check the affected pages. The guidebook source lives at
         <code>docs/user-guide/guide.html</code>.
       </p>
+      <p>For wallet creation, faucets, developer setup and the Midnight Preprod operator wallet, see the <a href="https://github.com/CoinCeylon/Bidora/tree/main/docs/technical-guide">Bidora Technical Guide</a>.</p>
       <p class="meta">
         Source evidence includes the supplied wallet, supplier, buyer and audit
         screenshots, plus captures of the confirmed Cardano Preprod award.

@@ -10,6 +10,7 @@ export const GET = route(async (r) => {
       documentHash,
       cardanoTxHash,
       midnightProofHash,
+      midnightTxHash,
       zkVerified,
       supplierName,
     } = b;
@@ -18,6 +19,7 @@ export const GET = route(async (r) => {
       documentHash,
       cardanoTxHash,
       midnightProofHash,
+      midnightTxHash,
       zkVerified,
       supplierName,
     };
@@ -118,6 +120,7 @@ export const POST = route(async (r) => {
         supplierWallet,
         documentHash,
         midnightProofHash: proof.commitment,
+        midnightTxHash: proof.midnightTxHash,
         zkVerified: proof.verified,
         cardanoTxHash: event.txHash,
       },

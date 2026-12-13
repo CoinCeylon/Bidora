@@ -1,5 +1,6 @@
 """Build an editable Word edition from the same guide source as the PDF."""
 from pathlib import Path
+import sys
 
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
@@ -10,10 +11,12 @@ from docx.shared import Inches, Pt, RGBColor
 from lxml import html
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1] / "docs" / "user-guide"
+TECHNICAL = "--technical" in sys.argv
+TITLE = "Bidora Technical Guide" if TECHNICAL else "Bidora User Guide"
+ROOT = Path(__file__).resolve().parents[1] / "docs" / ("technical-guide" if TECHNICAL else "user-guide")
 document = Document()
-document.core_properties.title = "Bidora User Guide"
-document.core_properties.subject = "Bidora buyer, supplier, and audit workflows"
+document.core_properties.title = TITLE
+document.core_properties.subject = "Bidora setup and operation" if TECHNICAL else "Bidora buyer, supplier, and audit workflows"
 document.core_properties.author = "Bidora"
 page = document.sections[0]
 page.page_width, page.page_height = Inches(8.5), Inches(11)
@@ -62,7 +65,7 @@ style("Guide footer", 9, SLATE, after=0)
 
 footer = page.footer.paragraphs[0]
 footer.style = "Guide footer"
-footer.add_run("Bidora User Guide")
+footer.add_run(TITLE)
 tab = OxmlElement("w:ptab")
 tab.set(qn("w:alignment"), "right")
 tab.set(qn("w:relativeTo"), "margin")
@@ -277,4 +280,4 @@ for section_number, section in enumerate(source.xpath("//section[contains(@class
     for block in blocks:
         write_block(document, block)
 
-document.save(ROOT / "Bidora-User-Guide.docx")
+document.save(ROOT / (TITLE.replace(" ", "-") + ".docx"))

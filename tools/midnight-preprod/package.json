@@ -13,14 +13,18 @@
     "@midnightntwrk/midnight-js-contracts": "6.0.0",
     "@midnightntwrk/midnight-js-dapp-connector-proof-provider": "6.0.0",
     "@midnightntwrk/midnight-js-fetch-zk-config-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-http-client-proof-provider": "6.0.0",
     "@midnightntwrk/midnight-js-indexer-public-data-provider": "6.0.0",
     "@midnightntwrk/midnight-js-level-private-state-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-node-zk-config-provider": "6.0.0",
     "@midnightntwrk/midnight-js-protocol": "6.0.0",
     "@midnightntwrk/midnight-js-types": "6.0.0",
     "@midnightntwrk/midnight-js-utils": "6.0.0",
+    "@midnightntwrk/wallet-sdk": "2.0.1",
     "assert": "2.1.0",
     "buffer": "6.0.3",
-    "events": "3.3.0"
+    "events": "3.3.0",
+    "rxjs": "7.8.2"
   },
   "devDependencies": {
     "vite": "8.4.2",

@@ -44,6 +44,7 @@ export type Bid = {
   supplierName: string;
   documentHash: string;
   midnightProofHash: string;
+  midnightTxHash?: string | null;
   cardanoTxHash: string;
   zkVerified: boolean;
   quotedAmountLKR: number | string;
@@ -101,6 +102,7 @@ export default function Workspace({ role }: { role: string }) {
       commitment: string;
       verified: boolean;
       verification: "demo" | "local" | "on-chain";
+      midnightTxHash?: string | null;
     }>(),
     [tick, refresh] = useState(0);
   const rows = data?.rfqs || [],
@@ -222,7 +224,7 @@ export default function Workspace({ role }: { role: string }) {
         if (receipt.verification === "local")
           return "Eligibility proof generated and verified by Midnight’s local verifier.";
         if (receipt.verification === "on-chain")
-          return "Eligibility proof verified on Midnight.";
+          return "Eligibility transaction confirmed on Midnight Preprod.";
         return "Eligibility check complete. Demo proof.";
       }
       const box = await seal(
@@ -523,6 +525,8 @@ export default function Workspace({ role }: { role: string }) {
                         <ZkProofBadge
                           hash={b.midnightProofHash}
                           verified={b.zkVerified}
+                          midnightTxHash={b.midnightTxHash}
+                          local={b.zkVerified && !b.midnightTxHash}
                         />
                         <div className="actions">
                           <Tx tx={b.cardanoTxHash} />
@@ -650,6 +654,8 @@ export default function Workspace({ role }: { role: string }) {
                           <ZkProofBadge
                             hash={proof.commitment}
                             verified={proof.verified}
+                            midnightTxHash={proof.midnightTxHash}
+                            local={proof.verification === "local"}
                           />
                           <label>
                             Company name

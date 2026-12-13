@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bidora Technical Guide</title>
+    <style>
+      :root {
+        --ink: #142341;
+        --blue: #244fcc;
+        --muted: #41546f;
+        --line: #dbe4f3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eaf0f9;
+        color: var(--ink);
+        font:
+          14px/1.46 "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      .sheet {
+        width: min(8.5in, 100%);
+        min-height: 11in;
+        background: white;
+        margin: 18px auto;
+        padding: 0.58in 0.68in 0.72in;
+        position: relative;
+        box-shadow: 0 7px 34px #20355d1c;
+      }
+      .kicker {
+        color: var(--blue);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 11px;
+        margin: 0;
+      }
+      h1 {
+        font-size: 35px;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        margin: 0.15em 0 0.4em;
+      }
+      h2 {
+        font-size: 17px;
+        line-height: 1.2;
+        margin: 0.95em 0 0.3em;
+      }
+      p,
+      ol,
+      ul,
+      pre,
+      table,
+      figure {
+        margin: 0.45em 0 0.8em;
+      }
+      ol,
+      ul {
+        padding-left: 1.4em;
+      }
+      li + li {
+        margin-top: 0.35em;
+      }
+      .lead {
+        font-size: 16px;
+        color: var(--muted);
+        margin-bottom: 1em;
+      }
+      .meta,
+      figcaption {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      a {
+        color: var(--blue);
+      }
+      pre,
+      aside {
+        padding: 0.64em 0.8em;
+        background: #eef4ff;
+        border-radius: 5px;
+      }
+      pre {
+        font-size: 12px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef4ff;
+      }
+      figure img {
+        display: block;
+        max-width: 100%;
+        max-height: 2.2in;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+      }
+      #operator figure img {
+        max-height: 1.45in;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      figcaption {
+        margin-top: 4px;
+      }
+      footer {
+        position: absolute;
+        left: 0.68in;
+        right: 0.68in;
+        bottom: 0.3in;
+        border-top: 1px solid var(--line);
+        padding-top: 6px;
+        color: var(--muted);
+        font-size: 10px;
+        display: flex;
+        justify-content: space-between;
+      }
+      @page {
+        size: letter;
+        margin: 0;
+      }
+      @media print {
+        .sheet {
+          margin: 0;
+          width: 8.5in;
+          box-shadow: none;
+          break-after: page;
+        }
+        .sheet:last-child {
+          break-after: auto;
+        }
+      }
+      @media screen and (max-width: 650px) {
+        .sheet {
+          margin: 0 0 12px;
+          padding: 24px 18px 48px;
+          min-height: 0;
+        }
+        footer {
+          left: 18px;
+          right: 18px;
+          bottom: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="sheet" id="contents">
+      <p class="kicker">Developer and operator handbook</p>
+      <h1>Bidora Technical Guide</h1>
+      <p class="lead">
+        Install the workspace, fund test wallets, run the local prover and
+        connect supplier verification to Midnight Preprod.
+      </p>
+      <div class="grid">
+        <figure>
+          <img
+            src="../user-guide/images/overview.jpg"
+            alt="Bidora home page with buyer, supplier and audit navigation"
+          />
+          <figcaption>
+            The local workspace runs the same interface for demo and testnet
+            workflows.
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="../user-guide/images/midnight-local-receipt.png"
+            alt="Bidora Supplier portal shows the Midnight local verified badge"
+          />
+          <figcaption>
+            A local verifier receipt displays the proof commitment.
+          </figcaption>
+        </figure>
+      </div>
+      <h2>Contents</h2>
+      <ol start="2">
+        <li><a href="#setup">Install and run locally</a></li>
+        <li><a href="#cardano">Create and fund a Cardano test wallet</a></li>
+        <li><a href="#lace">Set up Lace for Midnight Preprod</a></li>
+        <li><a href="#deployment">Compile, deploy and read public state</a></li>
+        <li>
+          <a href="#operator">Set up the Supplier portal operator wallet</a>
+        </li>
+        <li><a href="#verify">Test and troubleshoot the integration</a></li>
+        <li>
+          <a href="#maintenance">Maintain the workspace and guidebooks</a>
+        </li>
+      </ol>
+      <p>
+        For procurement steps, examples and sample PDFs, open the
+        <a href="../user-guide/guide.html">Bidora User Guide</a>.
+      </p>
+      <footer><span>Bidora Technical Guide</span><span>1 / 8</span></footer>
+    </section>
+    <section class="sheet" id="setup">
+      <p class="kicker">Workspace setup</p>
+      <h1>Install and run locally</h1>
+      <p class="lead">
+        These steps use PowerShell 7 on Windows. Run commands from the
+        repository root after cloning.
+      </p>
+      <ol>
+        <li>
+          Install <a href="https://git-scm.com/downloads">Git</a>,
+          <a href="https://nodejs.org/en/download">Node.js 24</a> and
+          <a href="https://www.google.com/chrome/">Chrome</a>. Install
+          <a
+            href="https://learn.microsoft.com/powershell/scripting/install/install-powershell-on-windows"
+            >PowerShell 7</a
+          >
+          and
+          <a
+            href="https://docs.docker.com/desktop/setup/install/windows-install/"
+            >Docker Desktop</a
+          >
+          for local Midnight proving.
+        </li>
+        <li>
+          Clone the repository and install the versions in the lockfile. Setup
+          creates the local configuration and SQLite schema, generates
+          encryption material and seeds example RFQs in an empty database.
+        </li>
+        <li>
+          Build and start Bidora. Open
+          <a href="http://127.0.0.1:3000/">Bidora on port 3000</a> and use
+          fictional data in Buyer, Supplier and Audit explorer.
+        </li>
+      </ol>
+      <pre>
+git clone https://github.com/CoinCeylon/Bidora.git
+cd Bidora
+npm ci
+npm run setup
+npm run build
+npm start -- -H 127.0.0.1</pre>
+      <h2>Develop or update an existing checkout</h2>
+      <p>
+        For development run <code>npm run dev -- -H 127.0.0.1</code>. To apply
+        the transaction-hash schema changes to an existing SQLite database, stop
+        Bidora, back up the database, RSA key and encryption secret, then run
+        <code>npx prisma db push</code> followed by <code>npm run build</code>.
+      </p>
+      <h2>Choose a verification mode</h2>
+      <table>
+        <tr>
+          <th>Mode</th>
+          <th>Configuration and result</th>
+        </tr>
+        <tr>
+          <td>Demo</td>
+          <td>
+            Enable demo mode, leave the contract address empty and keep the
+            proof server offline. Bidora displays <strong>Demo proof</strong>.
+          </td>
+        </tr>
+        <tr>
+          <td>Local Midnight</td>
+          <td>
+            Leave the contract address empty and run the prover. Bidora displays
+            <strong>Midnight local verified</strong>.
+          </td>
+        </tr>
+        <tr>
+          <td>Midnight Preprod</td>
+          <td>
+            Set the deployed address and configure the funded operator wallet.
+            Bidora displays <strong>Midnight Preprod verified</strong> after
+            finality.
+          </td>
+        </tr>
+      </table>
+      <p class="meta">
+        Use a fresh database for each test run where practical. Keep the RSA key
+        and encryption secret with protected backups so stored quotations remain
+        decryptable.
+      </p>
+      <footer><span>Bidora Technical Guide</span><span>2 / 8</span></footer>
+    </section>
+    <section class="sheet" id="cardano">
+      <p class="kicker">Cardano Preprod</p>
+      <h1>Create and fund a Cardano test wallet</h1>
+      <p class="lead">
+        Cardano Preprod records RFQ creation, sealed bid and award commitments.
+        The test wallet pays those transaction fees in tADA.
+      </p>
+      <ol>
+        <li>
+          Install <a href="https://www.lace.io/faq">Lace</a> or
+          <a href="https://eternl.io/">Eternl</a> from its official link. Pin
+          the extension, create a dedicated test wallet and complete the
+          recovery phrase backup privately. Use a separate wallet for real
+          assets.
+        </li>
+        <li>
+          Choose Cardano <strong>Preprod</strong> in network settings. Open the
+          receive screen and copy the Cardano test address, commonly beginning
+          <code>addr_test1</code>.
+        </li>
+        <li>
+          Open the
+          <a href="https://docs.cardano.org/cardano-testnet/tools/faucet/"
+            >Cardano testnets faucet</a
+          >. Choose <strong>Pre-production</strong> and
+          <strong>Receive test ada</strong>, paste the address and request test
+          funds. Complete any browser verification in the faucet yourself.
+        </li>
+        <li>
+          Reload Bidora, connect the Cardano wallet, open its setup and click
+          <strong>Check Preprod funds</strong>. Bidora checks that wallet inputs
+          appear on Preprod. Keep enough tADA for each signed action.
+        </li>
+        <li>
+          Click <strong>Prepare test RFQ</strong>, then
+          <strong>Review in wallet</strong>. After approval, wait for Bidora to
+          show the published request.
+        </li>
+      </ol>
+      <figure>
+        <img
+          src="../user-guide/images/preprod-funds.jpg"
+          alt="Bidora wallet setup displays the Cardano Preprod funds check"
+        />
+        <figcaption>
+          The wallet setup checks Cardano Preprod funds before preparing an RFQ.
+        </figcaption>
+      </figure>
+      <p>
+        Bidora uses <a href="https://preprod.koios.rest/">Koios Preprod</a> by
+        default. To use Cardano Blockfrost, set
+        <code>BLOCKFROST_PROJECT_ID</code> privately and restart. Find confirmed
+        actions in the
+        <a href="https://preprod.cexplorer.io/">Cardano Preprod explorer</a>.
+      </p>
+      <footer><span>Bidora Technical Guide</span><span>3 / 8</span></footer>
+    </section>
+    <section class="sheet" id="lace">
+      <p class="kicker">Midnight Preprod</p>
+      <h1>Set up Lace for Midnight Preprod</h1>
+      <p class="lead">
+        Use a separate Midnight test account in Lace to deploy or call the
+        contract from the browser tool.
+      </p>
+      <ol>
+        <li>
+          Install the official
+          <a href="https://www.lace.io/faq">Lace browser extension</a>, create
+          its test wallet and back up the recovery phrase privately. Add or
+          select the Midnight account and choose <strong>Preprod</strong>.
+        </li>
+        <li>
+          Open the Midnight account’s <strong>Receive</strong> screen. Choose
+          <strong>Unshielded</strong> and copy the address beginning
+          <code>mn_addr_preprod1</code>. Use the
+          <a href="https://midnight-tmnight-preprod.nethermind.dev/"
+            >Midnight Preprod faucet</a
+          >
+          to request tNIGHT. Complete the faucet’s browser verification
+          yourself.
+        </li>
+        <li>
+          Wait until Midnight shows <strong>Synced</strong> and the tNIGHT
+          balance appears. From Midnight’s account card, open
+          <strong>Generate tDUST</strong>. Review the designation to
+          <strong>Your Dust Address</strong> and approve it inside Lace.
+        </li>
+        <li>
+          When the transaction confirms, the tank shows
+          <strong>Refilling</strong>. Start the browser workflow as soon as the
+          spendable balance covers the estimated fee. Review each request in
+          Lace.
+        </li>
+      </ol>
+      <h2>Address and balance checks</h2>
+      <table>
+        <tr>
+          <th>Screen</th>
+          <th>What to use</th>
+        </tr>
+        <tr>
+          <td>Midnight faucet</td>
+          <td>Preprod unshielded address, <code>mn_addr_preprod1…</code>.</td>
+        </tr>
+        <tr>
+          <td>Generate tDUST</td>
+          <td>
+            Your own Preprod DUST address, <code>mn_dust_preprod1…</code>.
+          </td>
+        </tr>
+        <tr>
+          <td>Tank balance</td>
+          <td>
+            Spendable tDUST pays fees. Refill capacity and wallet sync are
+            different measurements.
+          </td>
+        </tr>
+      </table>
+      <p>
+        For current screens and instructions, see the official
+        <a href="https://docs.midnight.network/guides/acquire-tokens"
+          >wallet funding guide</a
+        >,
+        <a href="https://docs.midnight.network/guides/manage-dust"
+          >DUST fee guide</a
+        >
+        and
+        <a href="https://docs.midnight.network/relnotes/network"
+          >network endpoints</a
+        >.
+      </p>
+      <footer><span>Bidora Technical Guide</span><span>4 / 8</span></footer>
+    </section>
+    <section class="sheet" id="deployment">
+      <p class="kicker">Compiler, prover and deployment</p>
+      <h1>Compile, deploy and read public state</h1>
+      <ol>
+        <li>
+          Start Docker Desktop and wait for the engine. The setup script checks
+          the Compact compiler, compiles the contract, runs proof server
+          <strong>9.0.2</strong> on loopback and builds the native verifier.
+        </li>
+        <li>
+          Run the local proof checks, install the browser tool and start it.
+        </li>
+      </ol>
+      <pre>
+pwsh -File scripts/setup-midnight.ps1
+curl.exe -fsS http://127.0.0.1:6300/health
+node scripts/test-midnight.mjs
+npm --prefix tools/midnight-preprod ci
+npm --prefix tools/midnight-preprod run build
+npm --prefix tools/midnight-preprod start</pre>
+      <ol start="3">
+        <li>
+          Open <a href="http://127.0.0.1:5176/">the deployment tool</a> in your
+          Lace browser and click <strong>Connect Midnight Lace</strong>. Enter a
+          Midnight Preprod project ID from
+          <a href="https://blockfrost.io/">Blockfrost</a> and a separate
+          private-state password. If Lace uses a local prover, set
+          <code>http://localhost:6300</code> in Lace.
+        </li>
+        <li>
+          For a fresh contract, click <strong>Deploy with Lace</strong> and
+          approve. To inspect an existing deployment, paste its address and
+          click <strong>Read public state</strong>. To test a new call, record
+          the count, run <strong>Run sample verification</strong> and read the
+          state again once confirmed.
+        </li>
+      </ol>
+      <figure>
+        <img
+          src="../user-guide/images/midnight-deploy-page.png"
+          alt="Deployment tool with connection, deployment, verification and public-state controls"
+        />
+        <figcaption>
+          The local tool displays the confirmed address and reads public
+          contract state.
+        </figcaption>
+      </figure>
+      <p>
+        See the
+        <a href="https://docs.midnight.network/guides/browser-dapp"
+          >official browser deployment guide</a
+        >
+        and
+        <a
+          href="https://github.com/CoinCeylon/Bidora#deploy-to-midnight-preprod"
+          >Bidora’s recorded deployment</a
+        >.
+      </p>
+      <footer><span>Bidora Technical Guide</span><span>5 / 8</span></footer>
+    </section>
+    <section class="sheet" id="operator">
+      <p class="kicker">Supplier portal integration</p>
+      <h1>Set up the operator wallet</h1>
+      <p class="lead">
+        The server’s dedicated Midnight test wallet pays tDUST. A supplier’s
+        Cardano wallet still signs Cardano bid transactions.
+      </p>
+      <ol>
+        <li>
+          Complete the previous page’s compiler and tool setup. Generate a
+          32-byte seed in a secret manager and provide its 64 hexadecimal
+          characters to the operator shell and server as
+          <code>MIDNIGHT_OPERATOR_SEED</code>. Keep the seed separate from your
+          Lace wallet.
+        </li>
+        <li>
+          Set <code>MIDNIGHT_PREPROD_PROJECT_ID</code> privately and set
+          <code>MIDNIGHT_CONTRACT_ADDRESS</code> to the deployed address.
+          Optionally set <code>MIDNIGHT_OPERATOR_CHECKPOINT</code> to a private
+          writable file for this wallet. The default is under
+          <code>tmp/midnight-preprod-wallet/</code>.
+        </li>
+        <li>
+          Run <strong>address</strong>, fund the returned unshielded address
+          through the Midnight Preprod faucet, then run
+          <strong>register</strong>. Let it finish syncing and observe
+          registration. Run <strong>sync</strong> to check spendable DUST and
+          save a checkpoint before starting Bidora.
+        </li>
+      </ol>
+      <pre>
+node --env-file=.env tools/midnight-preprod/operator.mjs address
+node --env-file=.env tools/midnight-preprod/operator.mjs register
+node --env-file=.env tools/midnight-preprod/operator.mjs sync
+npx prisma db push
+npm run build
+npm start -- -H 127.0.0.1</pre>
+      <h2>What Bidora records</h2>
+      <p>
+        The server checks eligibility before proving. The public contract
+        records the commitment and increments its counter for each successful
+        call. Bidora stores the confirmed transaction hash with the short-lived
+        receipt and carries it forward to the bid. The server processes the tax
+        ID and score. The proof uses an HMAC of the tax ID and the score as
+        private inputs.
+      </p>
+      <figure>
+        <img
+          src="../user-guide/images/midnight-preprod-receipt.png"
+          alt="A confirmed Midnight Preprod transaction in the Bidora Supplier portal"
+        />
+        <figcaption>
+          A confirmed Supplier portal receipt from a fictional Preprod test.
+          <a
+            href="https://github.com/CoinCeylon/Bidora#deploy-to-midnight-preprod"
+            >Recorded transactions</a
+          >.
+        </figcaption>
+      </figure>
+      <aside>
+        Keep the prototype on loopback. Exposing a funded operator to untrusted
+        requests requires authenticated, rate-limited access.
+      </aside>
+      <p>
+        See the
+        <a href="https://docs.midnight.network/guides/node-server-wallet"
+          >Midnight Node wallet guide</a
+        >
+        for wallet state and seed handling.
+      </p>
+      <footer><span>Bidora Technical Guide</span><span>6 / 8</span></footer>
+    </section>
+    <section class="sheet" id="verify">
+      <p class="kicker">Verification and recovery</p>
+      <h1>Test and troubleshoot the integration</h1>
+      <ol>
+        <li>
+          Create a test RFQ with a future deadline and minimum score of 80. In
+          Supplier, enter <strong>TEST-123456</strong> and score
+          <strong>79</strong>. Confirm Bidora rejects it before proving.
+        </li>
+        <li>
+          Change the score to <strong>95</strong>, select
+          <strong>Active business registration</strong> and click
+          <strong>Generate Midnight proof</strong>. In Preprod mode, wait for
+          <strong>Midnight Preprod verified</strong>. Search the displayed hash
+          in the
+          <a href="https://preprod.midnightexplorer.com/"
+            >Midnight Preprod Explorer</a
+          >.
+        </li>
+        <li>
+          Use the receipt within 15 minutes to submit a fictional quotation.
+          Buyer should show its Midnight transaction. If the RFQ is on Cardano
+          Preprod, sign its separate Cardano transaction in the wallet.
+        </li>
+      </ol>
+      <table>
+        <tr>
+          <th>Symptom</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>Faucet rejects address</td>
+          <td>
+            Copy the Preprod unshielded address. Preview, shielded, DUST and
+            Cardano addresses are different.
+          </td>
+        </tr>
+        <tr>
+          <td>Slow or interrupted sync</td>
+          <td>
+            Keep the machine awake and connected. The operator saves checkpoints
+            every minute during initial sync. Resume against the same wallet and
+            file.
+            <a
+              href="https://docs.midnight.network/troubleshoot/wallet-sync-stalls"
+              >Wallet sync troubleshooting</a
+            >.
+          </td>
+        </tr>
+        <tr>
+          <td>Wallet is busy</td>
+          <td>
+            Let sync, registration or verification finish. After an abrupt
+            shutdown, remove a stale checkpoint lock only after verifying its
+            owner process is gone.
+          </td>
+        </tr>
+        <tr>
+          <td>Proof server unavailable</td>
+          <td>
+            Check Docker, the configured proof URL and <code>/health</code>.
+            Preprod mode stops and issues no receipt if proving fails.
+          </td>
+        </tr>
+        <tr>
+          <td>Transaction status uncertain</td>
+          <td>
+            Check the reported transaction identifier in the indexer or check
+            the contract’s latest actions before retrying.
+          </td>
+        </tr>
+      </table>
+      <h2>Automated checks from the repository root</h2>
+      <pre>
+npm test
+node scripts/test.mjs --local-proofs
+node scripts/test.mjs --preprod-unavailable
+node --env-file=.env scripts/test.mjs --preprod-proofs</pre>
+      <p class="meta">
+        Build first. The last check spends test DUST when configured and tests a
+        public Midnight proof with a local quotation receipt. Cardano signing is
+        a separate wallet flow.
+      </p>
+      <footer><span>Bidora Technical Guide</span><span>7 / 8</span></footer>
+    </section>
+    <section class="sheet" id="maintenance">
+      <p class="kicker">Maintenance and reference</p>
+      <h1>Maintain the workspace and guides</h1>
+      <h2>Protect and back up local state</h2>
+      <ul>
+        <li>
+          Back up the database, RSA private key and application encryption
+          secret together. Keep the operator seed in a secret manager. Treat
+          provider project IDs as credentials.
+        </li>
+        <li>
+          The wallet checkpoint speeds up restart and can be rebuilt from the
+          seed. Preserve the deployment browser profile and private-state
+          password if you operate a contract you deployed.
+        </li>
+        <li>
+          In Docker Desktop, use <strong>Containers</strong> or run
+          <code>docker ps</code> to check <code>bidora-proof-v9</code>. Stop a
+          local Next.js or Vite process with Ctrl+C in its terminal.
+        </li>
+        <li>
+          After changing a workflow, run the relevant checks and tie proof
+          claims to the verification mode and transaction actually observed.
+        </li>
+      </ul>
+      <h2>Create a Windows test operator seed</h2>
+      <p>
+        As a Windows PowerShell 7 option, encrypt a new test seed for your
+        current Windows account. Keep the file after funding. In a new terminal,
+        set <code>$file</code> with the first line and load the existing seed
+        with the last two lines.
+      </p>
+      <pre>
+$file = "$env:LOCALAPPDATA\Bidora-midnight-test.dpapi"
+if (Test-Path $file) { throw "An operator seed already exists" }
+$secret = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+ConvertTo-SecureString $secret -AsPlainText -Force | ConvertFrom-SecureString | Set-Content $file
+Remove-Variable secret
+$stored = Get-Content -Raw $file | ConvertTo-SecureString
+$env:MIDNIGHT_OPERATOR_SEED = [System.Net.NetworkCredential]::new("", $stored).Password</pre>
+      <h2>Publish the browser, PDF and editable Word editions</h2>
+      <p>
+        Update the user guide for procurement changes. Update this guide when
+        developer setup, operator commands, networks, services or recovery steps
+        change. Refresh affected screenshots with fictional data.
+      </p>
+      <pre>
+node scripts/export-user-guide.mjs
+python scripts/export-user-guide-docx.py
+node scripts/export-user-guide.mjs --technical
+python scripts/export-user-guide-docx.py --technical
+python scripts/export-guide-bundles.py</pre>
+      <p>
+        Review both exports and refresh the guide bundles. The Word export uses
+        <a href="https://www.python.org/downloads/">Python</a> with
+        <code>python-docx</code>, <code>lxml</code> and Pillow.
+      </p>
+      <h2>Platform references</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/CoinCeylon/Bidora">GitHub repository</a>
+        </li>
+        <li>
+          <a href="https://docs.midnight.network/getting-started/installation"
+            >Midnight toolchain</a
+          >
+          and
+          <a href="https://docs.midnight.network/relnotes/network"
+            >network endpoints</a
+          >
+        </li>
+        <li>
+          <a href="https://docs.cardano.org/cardano-testnet/tools/faucet/"
+            >Cardano testnet faucet</a
+          >
+          and
+          <a href="https://midnight-tmnight-preprod.nethermind.dev/"
+            >Midnight Preprod faucet</a
+          >
+        </li>
+        <li>
+          <a href="https://preprod.cexplorer.io/">Cardano Preprod explorer</a>
+          and
+          <a href="https://preprod.midnightexplorer.com/"
+            >Midnight Preprod Explorer</a
+          >
+        </li>
+      </ul>
+      <footer><span>Bidora Technical Guide</span><span>8 / 8</span></footer>
+    </section>
+  </body>
+</html>

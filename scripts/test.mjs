@@ -4,15 +4,25 @@ import { mkdirSync, writeFileSync, unlinkSync } from "node:fs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 const useLocalProofs = process.argv.includes("--local-proofs");
+const usePreprodProofs = process.argv.includes("--preprod-proofs");
+const testUnavailablePreprod = process.argv.includes("--preprod-unavailable");
+const usePreprod = usePreprodProofs || testUnavailablePreprod;
+if (usePreprodProofs)
+  assert.match(process.env.MIDNIGHT_CONTRACT_ADDRESS ?? "", /^[a-f0-9]{64}$/i);
 const name = randomUUID() + ".db",
   env = {
     ...process.env,
     DATABASE_URL: "file:./" + name,
     DEMO_MODE: "true",
-    MIDNIGHT_PROOF_SERVER_URL: useLocalProofs
-      ? "http://127.0.0.1:6300"
-      : "http://127.0.0.1:1",
-    MIDNIGHT_CONTRACT_ADDRESS: "",
+    MIDNIGHT_PROOF_SERVER_URL:
+      (useLocalProofs || usePreprodProofs) && !testUnavailablePreprod
+        ? "http://127.0.0.1:6300"
+        : "http://127.0.0.1:1",
+    MIDNIGHT_CONTRACT_ADDRESS: usePreprodProofs
+      ? process.env.MIDNIGHT_CONTRACT_ADDRESS
+      : testUnavailablePreprod
+        ? "01".repeat(32)
+        : "",
   };
 const file = "prisma/" + name;
 writeFileSync(file, "", { flag: "wx" });
@@ -126,89 +136,141 @@ try {
   await see("does not meet");
   await frame("A score below the required threshold prevents submission.");
   await fill("score", "89");
-  await btn("Generate Midnight proof");
-  await see(useLocalProofs ? "Midnight verified" : "Demo proof");
-  assert.equal(await p.locator('form [name="name"]').inputValue(), "");
-  assert.equal(await p.locator('form [name="amount"]').inputValue(), "");
-  await fill("name", "Harbour Networks");
-  await fill("amount", "1450000");
-  const sample = (
-    await (await fetch(url + "/api/bids?rfqId=RFQ-2026-002")).json()
-  )[0].pdf;
-  await p.locator("[type=file]").setInputFiles({
-    name: "quotation.pdf",
-    mimeType: "application/pdf",
-    buffer: Buffer.from(sample, "base64"),
-  });
-  await frame(
-    useLocalProofs
-      ? "The proof server generated a real proof. Midnight verified it on the local ledger."
-      : "The proof server is offline. This eligibility check is explicitly labeled as a demo.",
-  );
-  await btn("Seal and submit bid");
-  await see("Quotation sealed");
-  await frame(
-    "The browser encrypts the quotation and computes a SHA-256 commitment.",
-  );
-  const bids = async () =>
-    await (await fetch(url + "/api/bids?rfqId=" + id)).json();
-  const b = (await bids())[0];
-  assert.equal(b.quotedAmountLKR, "SEALED_UNTIL_DEADLINE");
-  assert.equal(b.encryptedPayload, b.quotedAmountLKR);
-  assert(!b.pdf && !b.wrappedKey);
-  assert.equal(b.zkVerified, useLocalProofs);
-  const award = () =>
-    fetch(url + "/api/award", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: b.id }),
+  if (testUnavailablePreprod) {
+    const failure = await p.request.post(url + "/api/zk-verify", {
+      data: { rfqId: id, tax: "TEST-ONLY", score: 89, active: true },
     });
-  assert.equal((await award()).status, 400);
-  await go("/buyer?id=" + id);
-  await see("Harbour Networks");
-  await frame(
-    "Before the deadline, even the buyer API withholds prices and PDFs.",
-  );
-  await btn("Fast-Forward Deadline (Demo)");
-  await see("1,450,000");
-  assert.equal((await bids())[0].quotedAmountLKR, 1450000);
-  await frame(
-    "Fast-forwarding the demo deadline reveals the amount and downloadable quotation.",
-  );
-  await go("/audit?id=" + id);
-  await btn("Verify local integrity");
-  await see("VERIFIED AUTHENTIC");
-  await frame("The stored document matches the original local commitment.");
-  await btn("Simulate File Tampering");
-  await see("One byte changed");
-  await frame(
-    "The demo changes a single byte in the stored PDF and encrypts it again.",
-  );
-  await btn("Verify local integrity");
-  await see("TAMPER DETECTED");
-  assert.equal((await award()).status, 400);
-  await frame(
-    "The hash mismatch exposes the change. The award API rejects this bid.",
-  );
-  await btn("Simulate File Tampering");
-  await see("One byte changed");
-  await btn("Verify local integrity");
-  await see("VERIFIED AUTHENTIC");
-  await frame(
-    "Reversing that byte restores the original PDF. Both hashes match again.",
-  );
-  await go("/buyer?id=" + id);
-  await btn("Award bid");
-  await see("Award recorded");
-  assert.equal((await award()).status, 400);
-  await frame("The buyer records the winning bid. A second award is blocked.");
-  await go("/audit?id=" + id);
-  await see("TENDER AWARDED");
-  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await frame(
-    "The history links creation, submission and award. Live records link to Cardano Preprod.",
-  );
-  console.log("PASS", index, "frames");
+    assert.equal(failure.status(), 400);
+    const response = await failure.json();
+    assert.deepEqual(response, { error: "Midnight proof server unavailable" });
+  } else {
+    const badge = usePreprod
+      ? "Midnight Preprod verified"
+      : useLocalProofs
+        ? "Midnight local verified"
+        : "Demo proof";
+    const pendingReceipt =
+      usePreprod || useLocalProofs
+        ? p.waitForResponse(
+            (response) =>
+              response.url().endsWith("/api/zk-verify") &&
+              response.request().method() === "POST",
+            { timeout: usePreprod ? 370000 : 185000 },
+          )
+        : undefined;
+    await btn("Generate Midnight proof");
+    let midnightTxHash;
+    if (pendingReceipt) {
+      const receipt = await pendingReceipt;
+      assert.equal(receipt.status(), 200, JSON.stringify(await receipt.json()));
+      await p.getByText(badge, { exact: true }).waitFor({ timeout: 370000 });
+      if (usePreprod) {
+        ({ midnightTxHash } = await receipt.json());
+        assert.match(midnightTxHash, /^[a-f0-9]{64}$/);
+      }
+    } else {
+      await see(badge);
+    }
+    assert.equal(await p.locator('form [name="name"]').inputValue(), "");
+    assert.equal(await p.locator('form [name="amount"]').inputValue(), "");
+    if (useLocalProofs || usePreprod) {
+      await p.locator("form").screenshot({
+        path: `test-results/${usePreprod ? "midnight-preprod" : "midnight-local"}-receipt.png`,
+      });
+    }
+    await fill("name", "Harbour Networks");
+    await fill("amount", "1450000");
+    const sample = (
+      await (await fetch(url + "/api/bids?rfqId=RFQ-2026-002")).json()
+    )[0].pdf;
+    await p.locator("[type=file]").setInputFiles({
+      name: "quotation.pdf",
+      mimeType: "application/pdf",
+      buffer: Buffer.from(sample, "base64"),
+    });
+    await frame(
+      usePreprod
+        ? "The Midnight Preprod transaction confirmed and the supplier can seal the quotation."
+        : useLocalProofs
+          ? "The proof server generated a real proof. Midnight verified it on the local ledger."
+          : "The proof server is offline. This eligibility check is explicitly labeled as a demo.",
+    );
+    await btn("Seal and submit bid");
+    await see("Quotation sealed");
+    await frame(
+      "The browser encrypts the quotation and computes a SHA-256 commitment.",
+    );
+    const bids = async () =>
+      await (await fetch(url + "/api/bids?rfqId=" + id)).json();
+    const b = (await bids())[0];
+    assert.equal(b.quotedAmountLKR, "SEALED_UNTIL_DEADLINE");
+    assert.equal(b.encryptedPayload, b.quotedAmountLKR);
+    assert(!b.pdf && !b.wrappedKey);
+    assert.equal(b.zkVerified, usePreprod || useLocalProofs);
+    assert.equal(b.midnightTxHash, midnightTxHash ?? null);
+    const award = () =>
+      fetch(url + "/api/award", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: b.id }),
+      });
+    assert.equal((await award()).status, 400);
+    await go("/buyer?id=" + id);
+    await see("Harbour Networks");
+    if (midnightTxHash) {
+      await p
+        .getByRole("button")
+        .filter({ visible: true })
+        .and(p.locator(`[title="${midnightTxHash}"]`))
+        .waitFor();
+      console.log("Confirmed Midnight Preprod transaction", midnightTxHash);
+    }
+    await frame(
+      "Before the deadline, even the buyer API withholds prices and PDFs.",
+    );
+    await btn("Fast-Forward Deadline (Demo)");
+    await see("1,450,000");
+    assert.equal((await bids())[0].quotedAmountLKR, 1450000);
+    await frame(
+      "Fast-forwarding the demo deadline reveals the amount and downloadable quotation.",
+    );
+    await go("/audit?id=" + id);
+    await btn("Verify local integrity");
+    await see("VERIFIED AUTHENTIC");
+    await frame("The stored document matches the original local commitment.");
+    await btn("Simulate File Tampering");
+    await see("One byte changed");
+    await frame(
+      "The demo changes a single byte in the stored PDF and encrypts it again.",
+    );
+    await btn("Verify local integrity");
+    await see("TAMPER DETECTED");
+    assert.equal((await award()).status, 400);
+    await frame(
+      "The hash mismatch exposes the change. The award API rejects this bid.",
+    );
+    await btn("Simulate File Tampering");
+    await see("One byte changed");
+    await btn("Verify local integrity");
+    await see("VERIFIED AUTHENTIC");
+    await frame(
+      "Reversing that byte restores the original PDF. Both hashes match again.",
+    );
+    await go("/buyer?id=" + id);
+    await btn("Award bid");
+    await see("Award recorded");
+    assert.equal((await award()).status, 400);
+    await frame(
+      "The buyer records the winning bid. A second award is blocked.",
+    );
+    await go("/audit?id=" + id);
+    await see("TENDER AWARDED");
+    await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await frame(
+      "The history links creation, submission and award. Live records link to Cardano Preprod.",
+    );
+    console.log("PASS", index, "frames");
+  }
 } finally {
   await browser?.close();
   server.kill();

@@ -8,6 +8,8 @@ Bidora is a local procurement prototype for buyer teams comparing business quota
 
 [Read the illustrated user guide](./docs/user-guide/Bidora-User-Guide.pdf) or open the [browser edition and sample files](./docs/user-guide/README.md).
 
+[Technical guide and platform setup](./docs/technical-guide/README.md)
+
 ## Run locally
 
 Use Node.js 24, npm and a current Chrome installation. Run from the repository root.
@@ -40,7 +42,7 @@ Setup creates a local .env from .env.example, generates a random HMAC secret and
 | Next.js route handlers and Prisma 6 | Validate documents, consume short-lived eligibility receipts, enforce deadlines and atomically record awards and events |
 | SQLite | Store encrypted envelopes, wrapped keys, RFQs, supplier names and wallet identifiers, credential commitments and event history |
 | Cardano Preprod | Optional public commitments under metadata label 2026, retrieved through Koios or Blockfrost |
-| Midnight | Compact eligibility circuit, Docker prover and native verification on an isolated local ledger |
+| Midnight | Compact eligibility circuit and Docker prover, with local ledger verification or an operator-funded Preprod call |
 
 Bid.quotedAmountLKR stays null in SQLite. The API decrypts on submission to validate the PDF and commitment, on verification to recompute the hash, and after closing to reveal prices. Before closing, GET /api/bids returns SEALED_UNTIL_DEADLINE for both protected fields and omits the PDF and wrapped key. The lock is enforced by application code. The server holds the decryption key and is trusted. The tamper demo changes one plaintext byte and re-encrypts with a fresh IV so the verifier can display both digests. An unauthorized ciphertext edit would instead fail GCM authentication.
 
@@ -75,15 +77,19 @@ For local verification leave MIDNIGHT_CONTRACT_ADDRESS empty. Demo mode uses a l
 
 ### Deploy to Midnight Preprod
 
-Bidora’s contract was deployed to public Midnight Preprod on 13 December 2026. The sample `verifySupplierEligibility` call succeeded, and the public supplier count increased from 0 to 1. The Supplier portal uses the local Midnight verifier.
+Bidora’s contract was deployed to public Midnight Preprod on 13 December 2026. The standalone `verifySupplierEligibility` sample succeeded and raised the public supplier count from 0 to 1. By default the Supplier portal uses the local verifier. To route the portal to the deployed contract, follow the operator wallet and environment setup in the [technical guide](./docs/technical-guide/guide.html#operator).
 
 | Record | Address or transaction hash | Block |
 | --- | --- | --- |
 | Contract | `ac962c6044dd84e2c1ffbfad966e729094e1419f91b07b686ad0b620e704fa5e` | |
 | Deployment | `afaa0e41225f158ce6400973e6999dc61fa7e6d1df1bf09797b76f8627bcde1f` | 3825963 |
 | Sample eligibility call | `87c68f2ddcb0a01d0c8f448d26af7aa5cd1f24399e360f6841afb0c75576032c` | 3825975 |
+| First Supplier portal eligibility call | `e9387ba1bded91955b5675dbedb8939e7ecade50d264390ef8dce51b6505c` | 3826976 |
+| Supplier portal example shown in the guides | `47813c22cdf073a8c1e2005f83fd78c1135184f525fecb6c6ea03f47d8b43edb` | 3827032 |
 
 Search by contract address or transaction hash in the [Midnight Preprod Explorer](https://preprod.midnightexplorer.com/). The deployment tool displays Midnight transaction identifiers.
+
+The Supplier portal’s test call raised the verified supplier count from 1 to 2. Bidora issued the receipt after confirmation, then accepted it with a sealed fictional quotation.
 
 After running the Midnight proof setup above, run these commands from the repository root.
 
@@ -101,6 +107,8 @@ npm --prefix tools/midnight-preprod start
 ## QA
 
 Run `npm test` after building. The Playwright script uses installed Chrome, a temporary SQLite database, an isolated loopback port and an unavailable proof endpoint. It exercises creation, rejection below threshold, browser encryption, masking, opening, integrity checks, restoration, blocked awards and successful award history. Screenshots go to test-results. This is a local integration test. No transaction is signed. The video is a silent captioned walkthrough assembled from those screens.
+
+Use `node scripts/test.mjs --local-proofs` with the local verifier, `node scripts/test.mjs --preprod-unavailable` to check fail-closed behavior, or `node --env-file=.env scripts/test.mjs --preprod-proofs` with a funded operator wallet for a live Midnight call and local sealed bid.
 
 ## Product adoption
 
