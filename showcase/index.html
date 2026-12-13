@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore BidoraZK’s sealed quotation workflow and verified Cardano and Midnight Preprod evidence."
+    />
+    <title>BidoraZK | Private procurement</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="walkthrough.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="shell top">
+      <a class="brand" href="./">Bidora<span>ZK</span></a>
+      <nav aria-label="Primary">
+        <a href="#walkthrough">Walkthrough</a>
+        <a href="#evidence">Testnet evidence</a>
+        <a href="#guides">Guides</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero shell">
+        <div>
+          <p class="eyebrow">Private procurement on Cardano and Midnight</p>
+          <h1>Sealed bids.<br />Verifiable decisions.</h1>
+          <p class="intro">
+            Explore how a buyer publishes a request, how a supplier proves
+            eligibility and seals a quotation, and how an auditor checks the
+            resulting record.
+          </p>
+          <div class="actions">
+            <a class="button" href="#walkthrough">Explore the walkthrough</a>
+            <a class="secondary" href="#evidence">View testnet evidence</a>
+          </div>
+        </div>
+        <img
+          class="hero-image"
+          src="docs/user-guide/images/overview.jpg"
+          width="1150"
+          height="814"
+          alt="Bidora procurement workspace with navigation for buyers, suppliers and auditors"
+        />
+      </section>
+      <section class="shell section" id="walkthrough">
+        <h2>Walk through a procurement</h2>
+        <p class="description">
+          Choose a role to explore an example captured from the app. The
+          showcase uses fictional data.
+        </p>
+        <div class="walkthrough">
+          <div class="role-list" aria-label="Walkthrough role">
+            <button type="button" data-role="buyer" aria-pressed="true">
+              Buyer
+            </button>
+            <button type="button" data-role="supplier" aria-pressed="false">
+              Supplier
+            </button>
+            <button type="button" data-role="audit" aria-pressed="false">
+              Audit explorer
+            </button>
+          </div>
+          <div class="role-detail">
+            <div aria-live="polite">
+              <h3 id="role-title">Publish an RFQ</h3>
+              <p id="role-summary">
+                Set the requirements, deadline and minimum compliance score.
+                Compare bids once the deadline passes.
+              </p>
+            </div>
+            <img
+              id="role-image"
+              src="docs/user-guide/images/rfq-form.jpg"
+              alt="Buyer form for publishing a fictional request for quotation"
+            />
+          </div>
+        </div>
+        <details class="video">
+          <summary>Watch the captioned local demo</summary>
+          <video
+            controls
+            preload="none"
+            src="Bidora-demo.mp4"
+            aria-label="Captioned walkthrough of the local Bidora demo"
+          ></video>
+        </details>
+      </section>
+      <section class="shell section" id="evidence">
+        <h2>Recorded testnet evidence</h2>
+        <div class="evidence-grid">
+          <article>
+            <h3>Cardano Preprod</h3>
+            <p>
+              The procurement demo recorded RFQ creation, a sealed quotation and
+              a confirmed award. The integrity check detected an altered
+              quotation PDF.
+            </p>
+            <a href="docs/user-guide/guide.html#evidence"
+              >See the Cardano walkthrough</a
+            >
+          </article>
+          <article>
+            <h3>Midnight Preprod</h3>
+            <p>
+              The Supplier portal submitted a successful eligibility call. The
+              receipt was then used to seal a fictional quotation locally.
+            </p>
+            <p>Example transaction, block 3827032</p>
+            <code
+              >47813c22cdf073a8c1e2005f83fd78c1135184f525fecb6c6ea03f47d8b43edb</code
+            >
+            <a
+              href="https://github.com/CoinCeylon/Bidora#deploy-to-midnight-preprod"
+              >View the deployment record</a
+            >
+          </article>
+        </div>
+      </section>
+      <section class="shell section" id="guides">
+        <h2>Guidebooks</h2>
+        <div class="evidence-grid">
+          <article>
+            <h3>User Guide</h3>
+            <p>
+              RFQs, supplier eligibility, sealed quotations, awards and document
+              verification.
+            </p>
+            <div class="document-links">
+              <a href="docs/user-guide/guide.html">Read online</a>
+              <a href="docs/user-guide/Bidora-User-Guide.pdf">PDF</a>
+              <a href="docs/user-guide/Bidora-User-Guide.docx">Word</a>
+            </div>
+          </article>
+          <article>
+            <h3>Technical Guide</h3>
+            <p>
+              Local setup, wallet creation, faucets, tDUST, testnet deployment
+              and troubleshooting.
+            </p>
+            <div class="document-links">
+              <a href="docs/technical-guide/guide.html">Read online</a>
+              <a href="docs/technical-guide/Bidora-Technical-Guide.pdf">PDF</a>
+              <a href="docs/technical-guide/Bidora-Technical-Guide.docx"
+                >Word</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="shell bottom">
+      <span>BidoraZK</span>
+      <a href="https://github.com/CoinCeylon/Bidora">Source on GitHub</a>
+    </footer>
+  </body>
+</html>

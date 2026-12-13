@@ -10,6 +10,8 @@ Bidora is a local procurement prototype for buyer teams comparing business quota
 
 [Technical guide and platform setup](./docs/technical-guide/README.md)
 
+[BidoraZK public showcase source and publishing steps](./showcase/README.md)
+
 ## Run locally
 
 Use Node.js 24, npm and a current Chrome installation. Run from the repository root.
