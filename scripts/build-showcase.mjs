@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readdir } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -38,6 +38,10 @@ for (const folder of ["images", "examples"]) {
 async function verifyContents(directory, prefix = "") {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     if (!prefix && entry.name === ".vercel" && entry.isDirectory()) continue;
+    if (!prefix && entry.name === ".gitignore" && entry.isFile()) {
+      const content = await readFile(join(directory, entry.name), "utf8");
+      if (content.trim() === ".vercel") continue;
+    }
     const path = prefix + entry.name;
     if (entry.isDirectory()) {
       if (![...files.keys()].some((file) => file.startsWith(path + "/")))

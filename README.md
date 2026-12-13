@@ -10,7 +10,7 @@ Bidora is a local procurement prototype for buyer teams comparing business quota
 
 [Technical guide and platform setup](./docs/technical-guide/README.md)
 
-[BidoraZK public showcase source and publishing steps](./showcase/README.md)
+[Visit the BidoraZK public showcase](https://bidorazk.vercel.app/) or read the [showcase publishing steps](./showcase/README.md).
 
 ## Run locally
 
