@@ -54,3 +54,7 @@ model AuditEvent {
  txHash String? @unique
  createdAt DateTime @default(now())
 }
+model HostedWalletCheckpoint {
+ id String @id
+ encrypted Bytes
+}
