@@ -15,6 +15,7 @@ import {
   createLedger9WalletProvider,
 } from "@midnightntwrk/midnight-js-types";
 import {
+  deserializeLedger9CompactContractState,
   fromHex,
   toHex,
   validatePassword,
@@ -271,7 +272,15 @@ run("read", async () => {
     throw new Error(
       "Contract state unavailable. Check the address and Preprod finality.",
     );
-  const result = ledger(state.data);
+  const decoded = state.contractState.deserialize({
+    v9: {
+      deserialize: (bytes) =>
+        deserializeLedger9CompactContractState(bytes, {
+          caller: "Bidora Preprod: read public state",
+        }),
+    },
+  });
+  const result = ledger(decoded.data);
   status(
     "Verified supplier count: " +
       result.verifiedSupplierCount +

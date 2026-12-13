@@ -75,7 +75,15 @@ For local verification leave MIDNIGHT_CONTRACT_ADDRESS empty. Demo mode uses a l
 
 ### Deploy to Midnight Preprod
 
-The Supplier portal uses the local Midnight verifier. The deployment page prepares a public testnet contract and a fictional eligibility call. Bidora's public deployment and verification transaction are pending.
+Bidora’s contract was deployed to public Midnight Preprod on 13 December 2026. The sample `verifySupplierEligibility` call succeeded, and the public supplier count increased from 0 to 1. The Supplier portal uses the local Midnight verifier.
+
+| Record | Address or transaction hash | Block |
+| --- | --- | --- |
+| Contract | `ac962c6044dd84e2c1ffbfad966e729094e1419f91b07b686ad0b620e704fa5e` | |
+| Deployment | `afaa0e41225f158ce6400973e6999dc61fa7e6d1df1bf09797b76f8627bcde1f` | 3825963 |
+| Sample eligibility call | `87c68f2ddcb0a01d0c8f448d26af7aa5cd1f24399e360f6841afb0c75576032c` | 3825975 |
+
+Search by contract address or transaction hash in the [Midnight Preprod Explorer](https://preprod.midnightexplorer.com/). The deployment tool displays Midnight transaction identifiers.
 
 After running the Midnight proof setup above, run these commands from the repository root.
 
