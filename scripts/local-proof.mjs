@@ -13,6 +13,7 @@ import { verifyTransaction } from "./verify-midnight.mjs";
 export async function localProof(
   { url, taxHash, rfq, min, score, active },
   corrupt = false,
+  verify = verifyTransaction,
 ) {
   const constantWitness = (value) => () => [undefined, value];
   const contract = new Contract({
@@ -68,7 +69,7 @@ export async function localProof(
     ).bind();
 
     if (proof)
-      await verifyTransaction(ls.serialize(), proven.serialize(), seconds);
+      await verify(ls.serialize(), proven.serialize(), seconds);
     const verified = proven.wellFormed(ls, strict, now);
     const [next, res] = ls.apply(
       verified,
