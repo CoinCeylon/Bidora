@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    {
+      "destination": "https://bidora-preprod-app.onrender.com/",
+      "source": "/"
+    },
+    {
+      "destination": "https://bidora-preprod-app.onrender.com/:path*",
+      "source": "/:path*"
+    }
+  ],
+  "framework": null
+}
