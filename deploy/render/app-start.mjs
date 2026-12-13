@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { createPrivateKey } from "node:crypto";
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { PrismaClient } from "@prisma/client";
 import { isProofRequest, proxy } from "./proxy.mjs";
@@ -30,6 +30,7 @@ try {
 const privateKey = Buffer.from(process.env.BIDORA_PRIVATE_KEY_BASE64, "base64");
 if (createPrivateKey(privateKey).asymmetricKeyType !== "rsa") throw new Error("Expected an RSA workspace key.");
 process.env.BIDORA_PRIVATE_KEY_PATH = "/tmp/bidora/key.pem";
+await mkdir("/tmp/bidora", { recursive: true, mode: 0o700 });
 await writeFile(process.env.BIDORA_PRIVATE_KEY_PATH, privateKey, { mode: 0o600 });
 delete process.env.BIDORA_PRIVATE_KEY_BASE64;
 
