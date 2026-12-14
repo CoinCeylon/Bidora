@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useContext, FormEvent } from "react";
+import { useState, useEffect, useContext, FormEvent, MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -135,6 +135,12 @@ export default function Workspace({ role }: { role: string }) {
     list([]);
     save(undefined);
     say("");
+  }
+  function openBuyerRfq(event: MouseEvent<HTMLAnchorElement>, rfqId: string) {
+    if (!buyer || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (r?.id !== rfqId) choose(rfqId);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
   async function job(fn: () => Promise<string>) {
     wait(true);
@@ -335,13 +341,7 @@ export default function Workspace({ role }: { role: string }) {
                     <td>
                       <Link
                         className="rowlink"
-                        onClick={(e) => {
-                          if (buyer) {
-                            e.preventDefault();
-                            choose(x.id);
-                            window.scrollTo({ top: 0, behavior: "smooth" });
-                          }
-                        }}
+                        onClick={(event) => openBuyerRfq(event, x.id)}
                         href={"/buyer?id=" + encodeURIComponent(x.id)}
                       >
                         <span className="tile">
@@ -360,7 +360,14 @@ export default function Workspace({ role }: { role: string }) {
                       <Status r={x} />
                     </td>
                     <td>
-                      <ChevronRight size={17} />
+                      <Link
+                        className="rfq-arrow"
+                        aria-label={"Open RFQ: " + x.title}
+                        href={"/buyer?id=" + encodeURIComponent(x.id)}
+                        onClick={(event) => openBuyerRfq(event, x.id)}
+                      >
+                        <ChevronRight size={17} aria-hidden="true" />
+                      </Link>
                     </td>
                   </tr>
                 );
