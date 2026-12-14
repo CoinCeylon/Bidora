@@ -7,7 +7,8 @@ import {
   randomBytes,
 } from "node:crypto";
 import { readFileSync } from "node:fs";
-const pem = () => readFileSync("bidora.pem");
+const pem = () =>
+  readFileSync(process.env.BIDORA_PRIVATE_KEY_PATH || "bidora.pem");
 export const publicKey = () =>
   createPublicKey(pem())
     .export({ format: "der", type: "spki" })

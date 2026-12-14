@@ -1,0 +1,42 @@
+envVarGroups:
+  - name: bidora-preprod-shared
+    envVars:
+      - key: BIDORA_PROVER_TOKEN
+        generateValue: true
+
+services:
+  - type: web
+    name: bidora-preprod-prover
+    branch: render-hosted
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/render/prover.Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - fromGroup: bidora-preprod-shared
+
+  - type: web
+    name: bidora-preprod-app
+    branch: render-hosted
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/render/app.Dockerfile
+    envVars:
+      - fromGroup: bidora-preprod-shared
+      - key: BIDORA_REMOTE_PROVER_URL
+        fromService:
+          type: web
+          name: bidora-preprod-prover
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: DATABASE_URL
+        sync: false
+      - key: BIDORA_PRIVATE_KEY_BASE64
+        sync: false
+      - key: BIDORA_ACCESS_PASSWORD
+        generateValue: true
+      - key: ENCRYPTION_SECRET
+        generateValue: true
+      - key: MIDNIGHT_CONTRACT_ADDRESS
+        value: ac962c6044dd84e2c1ffbfad966e729094e1419f91b07b686ad0b620e704fa5e
