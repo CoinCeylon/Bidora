@@ -271,6 +271,7 @@
           <h2>Run the workflow</h2>
           <ol class="contents">
             <li><a href="#start">Open Bidora and choose a mode</a></li>
+            <li><a href="#public-demo">Try the public interactive demo</a></li>
             <li><a href="#wallet">Connect and fund a wallet</a></li>
             <li><a href="#rfq">Create and publish an RFQ</a></li>
             <li><a href="#proof">Verify supplier eligibility</a></li>
@@ -279,7 +280,7 @@
         </div>
         <div>
           <h2>Review and verify</h2>
-          <ol class="contents" start="6">
+          <ol class="contents" start="7">
             <li><a href="#compare">Open and compare bids</a></li>
             <li><a href="#award">Award a bid and check the history</a></li>
             <li><a href="#audit">Verify a file and test tampering</a></li>
@@ -289,9 +290,9 @@
           </ol>
         </div>
       </div>
-      <p class="meta">UniHack 2026 prototype. Updated 13 December 2026</p>
+      <p class="meta">UniHack 2026 prototype. Updated 14 December 2026</p>
       <p class="meta">In the public BidoraZK showcase, choose <b>Buyer</b>, <b>Supplier</b> or <b>Audit explorer</b> in the walkthrough to view fictional examples. The hands-on exercises in this guide run in a Bidora workspace.</p>
-      <footer><span>Bidora User Guide</span><span>1 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>1 / 14</span></footer>
     </section>
     <section class="sheet" id="start">
       <p class="kicker">Getting started</p>
@@ -304,6 +305,11 @@
         <a href="http://127.0.0.1:3000/">Open Bidora on this computer</a>. Use
         the browser where your wallet extension is installed for Cardano
         actions. The local demo is also accessible without a wallet.
+      </p>
+      <p>
+        Open <a href="https://bidoraweb.vercel.app/">BidoraWeb</a> to reach the
+        full workspace online. Start on <b>Overview</b> or use <b>Buyer</b>,
+        <b>Supplier</b> and <b>Audit explorer</b> in the top navigation.
       </p>
       <h2>Choose your workflow</h2>
       <table>
@@ -369,7 +375,8 @@
       <aside>
         <b>Which mode am I in?</b> The <b>Demo workspace</b> banner means demo
         tools are available. Check each record’s <b>Preprod</b> or
-        <b>Local demo</b> label and each bid’s proof badge.
+        <b>Local demo</b> label and each bid’s proof badge. Public BidoraWeb
+        eligibility displays <b>Demo proof</b>.
       </aside>
       <h2>Use fictional data</h2>
       <p>
@@ -381,7 +388,38 @@
         with access to the app can use the available roles. Use test
         credentials, PDFs and funds.
       </p>
-      <footer><span>Bidora User Guide</span><span>2 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>2 / 14</span></footer>
+    </section>
+    <section class="sheet" id="public-demo">
+      <p class="kicker">Public demo</p>
+      <h1>Try an RFQ from publication to award</h1>
+      <p>Open <a href="https://bidoraweb.vercel.app/">BidoraWeb</a> and leave
+        the wallet disconnected. The workspace includes five sample RFQs and
+        17 sample bids. New entries are shared, so the totals can change.</p>
+      <h2>Run the Quick demo</h2>
+      <ol>
+        <li>On <b>Overview</b>, select <b>Quick demo</b>.</li>
+        <li>Choose <b>1. Verify eligibility and seal a bid</b>. Pick an open RFQ,
+          enter a fictional tax ID and a score of at least 80, and mark the
+          registration active. Submit a fictional company, amount and PDF.</li>
+        <li>On <b>Buyer</b>, select the same RFQ. The quotation amount stays
+          sealed until the deadline. On your own fictional RFQ, select
+          <b>Fast-Forward Deadline (Demo)</b>. Review the opened quotations and record an award.</li>
+        <li>In <b>Audit explorer</b>, review the events for that RFQ.</li>
+      </ol>
+      <div class="grid figures">
+        <figure>
+          <img src="images/hosted-demo-counts.png" alt="Bidora Overview with Quick demo, sample RFQs and dashboard counts">
+          <figcaption>The demo starts on the Bidora dashboard.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/hosted-demo-supplier.png" alt="Supplier form for submitting an encrypted PDF quotation after demo eligibility passes">
+          <figcaption>Submit a fictional supplier quotation.</figcaption>
+        </figure>
+      </div>
+      <p>If you see a sign-in prompt on the home page, the organizer has
+        switched BidoraWeb to invite-only mode. Ask the organizer for access.</p>
+      <footer><span>Bidora User Guide</span><span>3 / 14</span></footer>
     </section>
     <section class="sheet" id="wallet">
       <p class="kicker">Wallet setup</p>
@@ -443,7 +481,7 @@
         Reconnect if you switch accounts or open a new browser tab.
       </p>
       <p><a href="https://www.lace.io/faq">Lace wallet help</a></p>
-      <footer><span>Bidora User Guide</span><span>3 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>4 / 14</span></footer>
     </section>
     <section class="sheet" id="rfq">
       <p class="kicker">Buyer workflow</p>
@@ -505,7 +543,7 @@
           >View the recorded RFQ creation transaction</a
         >
       </p>
-      <footer><span>Bidora User Guide</span><span>4 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>5 / 14</span></footer>
     </section>
     <section class="sheet" id="proof">
       <p class="kicker">Supplier workflow</p>
@@ -572,7 +610,7 @@
         waits for confirmation. The supplier can use the receipt for 15 minutes.
         A Cardano quotation still needs its own wallet signature.
       </aside>
-      <footer><span>Bidora User Guide</span><span>5 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>6 / 14</span></footer>
     </section>
     <section class="sheet" id="submit">
       <p class="kicker">Supplier workflow</p>
@@ -640,7 +678,7 @@
         transaction ID already appeared, check its Preprod status and the Buyer
         page before retrying.
       </aside>
-      <footer><span>Bidora User Guide</span><span>6 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>7 / 14</span></footer>
     </section>
     <section class="sheet" id="compare">
       <p class="kicker">Buyer workflow</p>
@@ -689,7 +727,7 @@
           available.
         </figcaption>
       </figure>
-      <footer><span>Bidora User Guide</span><span>7 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>8 / 14</span></footer>
     </section>
     <section class="sheet" id="award">
       <p class="kicker">Buyer workflow</p>
@@ -747,7 +785,7 @@
           >View the confirmed award</a
         >.
       </aside>
-      <footer><span>Bidora User Guide</span><span>8 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>9 / 14</span></footer>
     </section>
     <section class="sheet" id="audit">
       <p class="kicker">Audit workflow</p>
@@ -804,7 +842,7 @@
         A matching hash confirms the exact PDF bytes. Compare the entered price
         with the PDF and evaluate the supplier separately.
       </aside>
-      <footer><span>Bidora User Guide</span><span>9 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>10 / 14</span></footer>
     </section>
     <section class="sheet" id="evidence">
       <p class="kicker">Audit workflow</p>
@@ -900,7 +938,7 @@
         Cardano metadata contains the digest of the proof verified on the local
         Midnight ledger.
       </aside>
-      <footer><span>Bidora User Guide</span><span>10 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>11 / 14</span></footer>
     </section>
     <section class="sheet" id="help">
       <p class="kicker">Reference</p>
@@ -919,8 +957,8 @@
           <tr>
             <td><b>Install</b> for a wallet you already have</td>
             <td>
-              Check the extension is enabled and can access localhost in that
-              browser. Refresh and reopen <b>Connect wallet</b>.
+              Check that the extension is enabled and can access the Bidora
+              address you opened. Refresh and reopen <b>Connect wallet</b>.
             </td>
           </tr>
           <tr>
@@ -986,7 +1024,7 @@
           </tr>
         </tbody>
       </table>
-      <footer><span>Bidora User Guide</span><span>11 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>12 / 14</span></footer>
     </section>
     <section class="sheet" id="setup">
       <p class="kicker">Reference</p>
@@ -1043,7 +1081,7 @@ node scripts/test-midnight.mjs</pre>
         screenshots, plus captures of the confirmed Cardano Preprod award.
         The <a href="#midnight-deploy">Midnight deployment walkthrough</a> shows the separate testnet setup.
       </p>
-      <footer><span>Bidora User Guide</span><span>12 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>13 / 14</span></footer>
     </section>
     <section class="sheet" id="midnight-deploy">
       <p class="kicker">Developer setup</p>
@@ -1064,7 +1102,7 @@ npm --prefix tools/midnight-preprod start</pre>
         <figcaption>The deployment page before a wallet is connected. The sample uses compliance score 95 against a minimum of 80.</figcaption>
       </figure>
       <p class="meta"><strong>Confirmed Midnight Preprod example.</strong> The contract deployed in block 3825963. The sample call in block 3825975 raised the verified supplier count from 0 to 1. Find the contract address and transaction hashes in the <a href="https://github.com/CoinCeylon/WwCf#deploy-to-midnight-preprod">Bidora deployment record</a>.</p>
-      <footer><span>Bidora User Guide</span><span>13 / 13</span></footer>
+      <footer><span>Bidora User Guide</span><span>14 / 14</span></footer>
     </section>
   </body>
 </html>

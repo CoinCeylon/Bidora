@@ -7,7 +7,7 @@
 - [Original integrity sample](./examples/Bidora-test-quote.pdf)
 - [Altered integrity sample](./examples/Bidora-tamper-test.pdf)
 
-Open the browser edition as a local file. Keep the `images` and `examples` folders next to `guide.html`. The app links in the guide use the local Bidora server at port 3000.
+Open the browser edition as a local file. Keep the `images` and `examples` folders next to `guide.html`. The guide links to the local server at port 3000 and to the public BidoraWeb workspace.
 
 When a feature changes, edit the guide source, update affected figures and review the printed pages. Run `node scripts/export-user-guide.mjs` from the repo root after installing the app dependencies and Chrome. You can set `BIDORA_GUIDE_BROWSER=msedge` to use Edge. Chromium generates the PDF from the same source shown in the browser edition.
 

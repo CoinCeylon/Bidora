@@ -208,12 +208,14 @@
         <li>
           <a href="#maintenance">Maintain the workspace and guidebooks</a>
         </li>
+        <li><a href="#hosting">Host a restricted Preprod workspace</a></li>
+        <li><a href="#render-hosting">Prepare Bidora on Render and Supabase</a></li>
       </ol>
       <p>
         For procurement steps, examples and sample PDFs, open the
         <a href="../user-guide/guide.html">Bidora User Guide</a>.
       </p>
-      <footer><span>Bidora Technical Guide</span><span>1 / 8</span></footer>
+      <footer><span>Bidora Technical Guide</span><span>1 / 10</span></footer>
     </section>
     <section class="sheet" id="setup">
       <p class="kicker">Workspace setup</p>
@@ -297,7 +299,7 @@ npm start -- -H 127.0.0.1</pre>
         and encryption secret with protected backups so stored quotations remain
         decryptable.
       </p>
-      <footer><span>Bidora Technical Guide</span><span>2 / 8</span></footer>
+      <footer><span>Bidora Technical Guide</span><span>2 / 10</span></footer>
     </section>
     <section class="sheet" id="cardano">
       <p class="kicker">Cardano Preprod</p>
@@ -354,7 +356,7 @@ npm start -- -H 127.0.0.1</pre>
         actions in the
         <a href="https://preprod.cexplorer.io/">Cardano Preprod explorer</a>.
       </p>
-      <footer><span>Bidora Technical Guide</span><span>3 / 8</span></footer>
+      <footer><span>Bidora Technical Guide</span><span>3 / 10</span></footer>
     </section>
     <section class="sheet" id="lace">
       <p class="kicker">Midnight Preprod</p>
@@ -430,7 +432,7 @@ npm start -- -H 127.0.0.1</pre>
           >network endpoints</a
         >.
       </p>
-      <footer><span>Bidora Technical Guide</span><span>4 / 8</span></footer>
+      <footer><span>Bidora Technical Guide</span><span>4 / 10</span></footer>
     </section>
     <section class="sheet" id="deployment">
       <p class="kicker">Compiler, prover and deployment</p>
@@ -490,7 +492,7 @@ npm --prefix tools/midnight-preprod start</pre>
           >Bidora’s recorded deployment</a
         >.
       </p>
-      <footer><span>Bidora Technical Guide</span><span>5 / 8</span></footer>
+      <footer><span>Bidora Technical Guide</span><span>5 / 10</span></footer>
     </section>
     <section class="sheet" id="operator">
       <p class="kicker">Supplier portal integration</p>
@@ -562,7 +564,7 @@ npm start -- -H 127.0.0.1</pre>
         >
         for wallet state and seed handling.
       </p>
-      <footer><span>Bidora Technical Guide</span><span>6 / 8</span></footer>
+      <footer><span>Bidora Technical Guide</span><span>6 / 10</span></footer>
     </section>
     <section class="sheet" id="verify">
       <p class="kicker">Verification and recovery</p>
@@ -647,7 +649,7 @@ node --env-file=.env scripts/test.mjs --preprod-proofs</pre>
         public Midnight proof with a local quotation receipt. Cardano signing is
         a separate wallet flow.
       </p>
-      <footer><span>Bidora Technical Guide</span><span>7 / 8</span></footer>
+      <footer><span>Bidora Technical Guide</span><span>7 / 10</span></footer>
     </section>
     <section class="sheet" id="maintenance">
       <p class="kicker">Maintenance and reference</p>
@@ -720,7 +722,126 @@ python scripts/export-guide-bundles.py</pre>
         >
         · <a href="https://vercel.com/docs/cli/deploy">Vercel CLI reference</a>
       </p>
-      <footer><span>Bidora Technical Guide</span><span>8 / 8</span></footer>
+      <footer><span>Bidora Technical Guide</span><span>8 / 10</span></footer>
+    </section>
+    <section class="sheet" id="hosting">
+      <p class="kicker">Cloud test environment</p>
+      <h1>Host a restricted Preprod workspace</h1>
+      <p>
+        The Docker setup runs Next.js, SQLite, the Midnight proof server and
+        an HTTPS gateway on one host. Invite trusted testers and use fictional
+        procurement data. The gateway password grants access to all workspace roles.
+      </p>
+      <ol>
+        <li>
+          In the Oracle tenancy home region, create an Always Free-eligible
+          Ampere A1 VM using Ubuntu ARM64 and a boot volume within your free
+          allowance. Restrict SSH to your address and allow public TCP ports
+          80 and 443 for the gateway. Point your workspace hostname at the VM.
+          <a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Oracle Always Free limits</a>.
+        </li>
+        <li>
+          Install Docker Engine and its Compose plugin. On the VM, clone Bidora,
+          enter the repository and create private copies of the environment examples.
+          <a href="https://docs.docker.com/engine/install/ubuntu/">Docker installation for Ubuntu</a>.
+        </li>
+      </ol>
+      <pre>umask 077
+cp deploy/app.env.example deploy/app.env
+cp deploy/gateway.env.example deploy/gateway.env
+docker run --rm -it caddy:2-alpine caddy hash-password</pre>
+      <p>
+        In <code>deploy/gateway.env</code>, set the VM’s hostname and gateway
+        username. Paste the bcrypt hash within the single quotes. In
+        <code>deploy/app.env</code>, set a dedicated 32-byte Preprod operator
+        seed in hex and the Midnight Preprod project ID. Leave the Cardano
+        project ID blank to use Koios. See page 6 for wallet funding.
+      </p>
+      <pre>cd deploy
+docker compose up -d --build
+operator=tools/midnight-preprod/operator.mjs
+docker compose exec app node "$operator" address
+docker compose exec app node "$operator" register
+docker compose exec app node "$operator" sync</pre>
+      <p>
+        Fund the printed address before running <code>register</code>. In a private
+        browser window, open the HTTPS workspace and verify it prompts for credentials.
+        After signing in, test the RFQ, Midnight proof, sealed bid, integrity check
+        and award with a Cardano Preprod wallet. Record the confirmed transactions.
+      </p>
+      <p>
+        Before upgrades, stop the app and back up its workspace volume together
+        with its environment configuration in encrypted storage. The volume contains
+        SQLite, the RSA key, the proof secret and the wallet checkpoint. If the
+        gateway certificate fails, check DNS and ports 80 and 443. If proofs fail,
+        check the operator’s spendable tDUST and sync status.
+      </p>
+      <footer><span>Bidora Technical Guide</span><span>9 / 10</span></footer>
+    </section>
+    <section class="sheet" id="render-hosting">
+      <p class="kicker">Cloud test environment</p>
+      <h1>Prepare Bidora on Render and Supabase</h1>
+      <p>
+        The cloud configuration separates the web app and the Midnight prover.
+        Supabase PostgreSQL stores the workspace and the operator’s encrypted
+        checkpoint. Use fictional supplier data and a dedicated Preprod test wallet.
+      </p>
+      <figure>
+        <img src="../user-guide/images/midnight-preprod-receipt.png"
+          alt="Bidora Supplier portal shows a confirmed Midnight Preprod proof receipt" />
+        <figcaption>
+          A previously confirmed Preprod receipt illustrates the expected supplier
+          result after the hosted operator is configured and tested.
+        </figcaption>
+      </figure>
+      <ol>
+        <li>
+          Create a separate Supabase project with <strong>Enable Data API</strong>
+          cleared. In <strong>SQL Editor</strong>, run the
+          <a href="https://github.com/CoinCeylon/Bidora/blob/render-hosted/deploy/render/init.sql">hosted schema script</a>.
+          Verify that the private
+          <code>bidora</code> schema contains five tables.
+          <a href="https://supabase.com/docs/guides/database/prisma">Supabase and Prisma</a>.
+        </li>
+        <li>
+          In Supabase, open <strong>Connect</strong> and select
+          <strong>Session pooler</strong>. Create a separate <code>bidora_app</code>
+          database login and apply <code>deploy/render/grant-app-access.sql</code>.
+          Use the pooler username <code>bidora_app.&lt;project-ref&gt;</code>.
+          Save the connection string as <code>DATABASE_URL</code> in Render with
+          <code>schema=bidora</code> and <code>sslmode=require</code>.
+        </li>
+        <li>
+          Use <code>render.yaml</code> to create the two free Docker services.
+          Set <code>BIDORA_PRIVATE_KEY_BASE64</code> to a base64-encoded RSA
+          private PEM in Render’s environment settings. Preserve this key for
+          encrypted quotations. Supply the funded test operator’s configuration
+          before attempting a public proof.
+          <a href="https://render.com/docs/blueprint-spec">Render Blueprint reference</a>.
+        </li>
+      </ol>
+      <p>
+        The fixed-input proof benchmark on a free Render instance took about
+        50 seconds including startup and peaked at 408 MiB. It used no wallet
+        or network transaction. Verify sign-in, the database connection and a
+        funded Midnight Preprod call before testing a complete hosted award.
+        <a href="https://bidora-midnight-probe.onrender.com/">Render proof benchmark</a>.
+      </p>
+      <p>
+        BidoraWeb forwards the full Next.js app, its assets and API to Render.
+        Requests, sealed bids and audit entries share the Supabase database.
+        Startup inserts sample RFQs that are missing and preserves existing records.
+        Public supplier eligibility displays <strong>Demo proof</strong>.
+        <a href="https://bidoraweb.vercel.app/">BidoraWeb</a>
+        · <a href="https://vercel.com/docs/limits#proxied-request-timeout">Vercel proxy limits</a>.
+      </p>
+      <p>Run <code>node scripts/build-bidoraweb.mjs</code> and deploy
+        <code>output/bidoraweb</code> to the existing Vercel project.
+        In Render, set <code>BIDORA_INVITE_ONLY=true</code> with a strong
+        <code>BIDORA_ACCESS_PASSWORD</code> to require sign-in. Set
+        <code>BIDORA_INVITE_ONLY=false</code> and redeploy to reopen the same
+        site. Keep all records and uploads fictional.</p>
+      <footer><span>Bidora Technical Guide</span><span>10 / 10</span></footer>
     </section>
   </body>
 </html>
