@@ -135,6 +135,23 @@ article p,
   border: 1px solid var(--border);
   background: white;
 }
+.hero-preview {
+  display: block;
+  border-radius: 1rem;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 650;
+}
+.hero-preview > span {
+  display: block;
+  margin-top: 0.65rem;
+}
+.hero-preview:hover > span {
+  text-decoration: underline;
+}
+.hero-preview:hover .hero-image {
+  border-color: var(--accent);
+}
 .hero-image {
   display: block;
   width: 100%;
