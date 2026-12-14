@@ -828,21 +828,19 @@ docker compose exec app node "$operator" sync</pre>
         <a href="https://bidora-midnight-probe.onrender.com/">Render proof benchmark</a>.
       </p>
       <p>
-        BidoraWeb serves the fictional dashboard and supplier demo at the public
-        home page. Sample requests and bids stay in the current browser session.
-        <code>/workspace</code> and <code>/api/rfqs</code> forward to Render
-        and require workspace sign-in. Test slow proofs directly on Render if
-        they hit Vercel’s proxy timeout.
+        BidoraWeb forwards the full Next.js app, its assets and API to Render.
+        Requests, sealed bids and audit entries share the Supabase database.
+        Startup inserts sample RFQs that are missing and preserves existing records.
+        Public supplier eligibility displays <strong>Demo proof</strong>.
         <a href="https://bidoraweb.vercel.app/">BidoraWeb</a>
         · <a href="https://vercel.com/docs/limits#proxied-request-timeout">Vercel proxy limits</a>.
       </p>
-      <p>Build the public site with
-        <code>node scripts/build-bidoraweb.mjs --public-demo</code> or require
-        sign-in at the home page with
-        <code>node scripts/build-bidoraweb.mjs --invite-only</code>.
-        Deploy the corresponding <code>output/bidoraweb-demo</code> or
-        <code>output/bidoraweb-invite</code> folder to the existing
-        <code>bidoraweb</code> project with the Vercel CLI.</p>
+      <p>Run <code>node scripts/build-bidoraweb.mjs</code> and deploy
+        <code>output/bidoraweb</code> to the existing Vercel project.
+        In Render, set <code>BIDORA_INVITE_ONLY=true</code> with a strong
+        <code>BIDORA_ACCESS_PASSWORD</code> to require sign-in. Set
+        <code>BIDORA_INVITE_ONLY=false</code> and redeploy to reopen the same
+        site. Keep all records and uploads fictional.</p>
       <footer><span>Bidora Technical Guide</span><span>10 / 10</span></footer>
     </section>
   </body>
