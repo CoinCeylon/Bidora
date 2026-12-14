@@ -301,8 +301,18 @@ td {
   font-weight: 600;
   color: #465572;
 }
-td:last-child {
-  color: #94a1b6;
+.rfq-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: #536986;
+}
+.rfq-arrow:hover,
+.rfq-arrow:focus-visible {
+  color: var(--blue);
+  background: #edf3ff;
 }
 .rowlink {
   gap: 13px;
