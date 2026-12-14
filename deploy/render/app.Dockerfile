@@ -24,9 +24,10 @@ COPY --from=compact /work/bidora ./contracts/managed/bidora
 RUN mkdir -p tools/midnight-preprod/generated && \
     cp contracts/managed/bidora/contract/index.js tools/midnight-preprod/generated/index.js && \
     install -d -o node -g node -m 0700 /app/.next/cache /tmp/bidora
+COPY scripts/seed.mjs ./scripts/seed.mjs
 COPY deploy/render/*.mjs ./deploy/render/
 USER node
-ENV NODE_ENV=production DEMO_MODE=false BIDORA_HOSTED=true \
+ENV NODE_ENV=production DEMO_MODE=true BIDORA_HOSTED=true BIDORA_INVITE_ONLY=false \
     MIDNIGHT_OPERATOR_CHECKPOINT=/tmp/bidora/wallet.json \
     MIDNIGHT_PROOF_SERVER_URL=http://127.0.0.1:16300
 EXPOSE 10000

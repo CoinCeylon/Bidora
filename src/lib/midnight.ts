@@ -52,6 +52,10 @@ export async function prove(
     .update(tax)
     .digest("hex");
   const rfq = hash(id);
+  if (process.env.BIDORA_HOSTED === "true" && process.env.BIDORA_INVITE_ONLY === "false") {
+    check(demo, "Public eligibility requires demo mode");
+    return { verified: false, commitment: hash(taxHash + rfq) };
+  }
   const onChain = Boolean(process.env.MIDNIGHT_CONTRACT_ADDRESS?.trim());
   if (onChain && process.env.BIDORA_HOSTED === "true") {
     check(
